@@ -1,0 +1,740 @@
+{% extends "base.html" %}
+
+{% block title %}Home - Digital Innovation & Technology Solutions{% endblock %}
+
+{% block content %}
+<style>
+    /* ===== HERO SECTION ===== */
+    .hero-section {
+        min-height: 90vh;
+        background: linear-gradient(135deg, rgba(13, 18, 36, 0.9) 0%, rgba(21, 30, 58, 0.9) 100%), 
+                    url('https://images.unsplash.com/photo-1451187580459-43490279c0fa?w=1600') center/cover;
+        display: flex;
+        align-items: center;
+        color: white;
+        padding: 100px 0;
+        position: relative;
+        overflow: hidden;
+    }
+
+    .hero-content {
+        max-width: 800px;
+        position: relative;
+        z-index: 2;
+    }
+
+    .hero-badge {
+        display: inline-flex;
+        align-items: center;
+        gap: 10px;
+        background: rgba(255, 255, 255, 0.1);
+        backdrop-filter: blur(10px);
+        padding: 8px 20px;
+        border-radius: 50px;
+        margin-bottom: 2rem;
+        animation: fadeInDown 0.8s ease;
+    }
+
+    .hero-badge i {
+        color: var(--accent);
+    }
+
+    .hero-title {
+        font-size: 3.5rem;
+        font-weight: 800;
+        line-height: 1.2;
+        margin-bottom: 1.5rem;
+        background: linear-gradient(135deg, white 0%, #E2E8F0 100%);
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+    }
+
+    .hero-subtitle {
+        font-size: 1.2rem;
+        color: #CBD5E1;
+        margin-bottom: 2.5rem;
+        line-height: 1.8;
+    }
+
+    .hero-buttons {
+        display: flex;
+        gap: 1rem;
+        margin-top: 3rem;
+    }
+
+    .btn-hero-primary, .btn-hero-secondary {
+        padding: 1rem 2rem;
+        border-radius: var(--radius-sm);
+        font-weight: 600;
+        text-decoration: none;
+        display: inline-flex;
+        align-items: center;
+        gap: 10px;
+        transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+
+    .btn-hero-primary {
+        background: linear-gradient(135deg, var(--primary), var(--accent));
+        color: white;
+        box-shadow: 0 10px 30px rgba(45, 91, 255, 0.3);
+    }
+
+    .btn-hero-primary:hover {
+        transform: translateY(-5px) scale(1.05);
+        box-shadow: 0 20px 40px rgba(45, 91, 255, 0.4);
+    }
+
+    .btn-hero-secondary {
+        background: transparent;
+        color: white;
+        border: 2px solid rgba(255, 255, 255, 0.2);
+        backdrop-filter: blur(10px);
+    }
+
+    .btn-hero-secondary:hover {
+        background: rgba(255, 255, 255, 0.1);
+        border-color: white;
+        transform: translateY(-3px);
+    }
+
+    /* ===== FEATURES GRID ===== */
+    .features-section {
+        padding: 100px 0;
+        background: white;
+    }
+
+    .section-header {
+        text-align: center;
+        max-width: 800px;
+        margin: 0 auto 4rem;
+    }
+
+    .section-tag {
+        display: inline-block;
+        background: linear-gradient(135deg, var(--primary), var(--secondary));
+        color: white;
+        padding: 6px 20px;
+        border-radius: 50px;
+        font-size: 0.9rem;
+        font-weight: 600;
+        margin-bottom: 1.5rem;
+    }
+
+    .section-title {
+        font-size: 2.8rem;
+        font-weight: 800;
+        margin-bottom: 1.5rem;
+        color: var(--dark);
+    }
+
+    .section-subtitle {
+        color: var(--gray);
+        font-size: 1.1rem;
+        line-height: 1.8;
+    }
+
+    .features-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+        gap: 2.5rem;
+        margin-top: 3rem;
+    }
+
+    .feature-card {
+        background: white;
+        padding: 2.5rem;
+        border-radius: var(--radius-md);
+        box-shadow: var(--shadow-md);
+        transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+        border: 1px solid var(--gray-light);
+        position: relative;
+        overflow: hidden;
+    }
+
+    .feature-card::before {
+        content: '';
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 5px;
+        background: linear-gradient(90deg, var(--primary), var(--accent));
+    }
+
+    .feature-card:hover {
+        transform: translateY(-15px);
+        box-shadow: var(--shadow-lg);
+        border-color: var(--primary);
+    }
+
+    .feature-icon {
+        width: 70px;
+        height: 70px;
+        background: linear-gradient(135deg, var(--primary), var(--secondary));
+        border-radius: 20px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        margin-bottom: 1.5rem;
+        font-size: 1.8rem;
+        color: white;
+    }
+
+    .feature-card h3 {
+        font-size: 1.5rem;
+        margin-bottom: 1rem;
+        color: var(--dark);
+    }
+
+    .feature-card p {
+        color: var(--gray);
+        margin-bottom: 1.5rem;
+        line-height: 1.7;
+    }
+
+    .feature-link {
+        color: var(--primary);
+        text-decoration: none;
+        font-weight: 600;
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        transition: var(--transition-fast);
+    }
+
+    .feature-link:hover {
+        gap: 12px;
+        color: var(--accent);
+    }
+
+    /* ===== STATS SECTION ===== */
+    .stats-section {
+        background: linear-gradient(135deg, var(--dark), var(--dark-light));
+        color: white;
+        padding: 100px 0;
+        position: relative;
+        overflow: hidden;
+    }
+
+    .stats-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+        gap: 3rem;
+        text-align: center;
+    }
+
+    .stat-item {
+        position: relative;
+        padding: 2rem;
+        background: rgba(255, 255, 255, 0.05);
+        backdrop-filter: blur(10px);
+        border-radius: var(--radius-md);
+        border: 1px solid rgba(255, 255, 255, 0.1);
+    }
+
+    .stat-number {
+        font-size: 3.5rem;
+        font-weight: 800;
+        background: linear-gradient(135deg, white, #CBD5E1);
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+        margin-bottom: 0.5rem;
+        line-height: 1;
+    }
+
+    .stat-label {
+        color: #94A3B8;
+        font-size: 1rem;
+        font-weight: 500;
+    }
+
+    /* ===== TESTIMONIALS GRID ===== */
+    .testimonials-section {
+        padding: 100px 0;
+        background: var(--light);
+    }
+
+    .testimonials-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+        gap: 2.5rem;
+    }
+
+    .testimonial-card {
+        background: white;
+        padding: 2.5rem;
+        border-radius: var(--radius-md);
+        box-shadow: var(--shadow-sm);
+        position: relative;
+        transition: var(--transition-medium);
+    }
+
+    .testimonial-card:hover {
+        transform: translateY(-10px);
+        box-shadow: var(--shadow-lg);
+    }
+
+    .testimonial-content {
+        position: relative;
+        padding-left: 2rem;
+    }
+
+    .testimonial-content::before {
+        content: '"';
+        position: absolute;
+        left: 0;
+        top: -1rem;
+        font-size: 4rem;
+        color: var(--primary);
+        opacity: 0.2;
+        font-family: serif;
+    }
+
+    .testimonial-text {
+        color: var(--dark);
+        font-size: 1.1rem;
+        line-height: 1.8;
+        margin-bottom: 2rem;
+        font-style: italic;
+    }
+
+    .testimonial-author {
+        display: flex;
+        align-items: center;
+        gap: 1rem;
+    }
+
+    .author-avatar {
+        width: 60px;
+        height: 60px;
+        border-radius: 50%;
+        background: linear-gradient(135deg, var(--primary), var(--secondary));
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        color: white;
+        font-weight: 600;
+        font-size: 1.2rem;
+    }
+
+    .author-info h4 {
+        font-size: 1.2rem;
+        margin-bottom: 0.3rem;
+        color: var(--dark);
+    }
+
+    .author-info p {
+        color: var(--gray);
+        font-size: 0.9rem;
+    }
+
+    /* ===== CTA SECTION ===== */
+    .cta-section {
+        padding: 100px 0;
+        background: linear-gradient(135deg, var(--primary), var(--secondary));
+        color: white;
+        text-align: center;
+        position: relative;
+        overflow: hidden;
+    }
+
+    .cta-content {
+        max-width: 700px;
+        margin: 0 auto;
+        position: relative;
+        z-index: 2;
+    }
+
+    .cta-title {
+        font-size: 3rem;
+        font-weight: 800;
+        margin-bottom: 1.5rem;
+    }
+
+    .cta-subtitle {
+        font-size: 1.2rem;
+        color: rgba(255, 255, 255, 0.9);
+        margin-bottom: 3rem;
+        line-height: 1.8;
+    }
+
+    .cta-buttons {
+        display: flex;
+        gap: 1rem;
+        justify-content: center;
+    }
+
+    .btn-cta-primary, .btn-cta-secondary {
+        padding: 1rem 2.5rem;
+        border-radius: var(--radius-sm);
+        font-weight: 600;
+        text-decoration: none;
+        transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+        display: inline-flex;
+        align-items: center;
+        gap: 10px;
+    }
+
+    .btn-cta-primary {
+        background: white;
+        color: var(--primary);
+    }
+
+    .btn-cta-primary:hover {
+        transform: translateY(-5px) scale(1.05);
+        box-shadow: 0 20px 40px rgba(0, 0, 0, 0.2);
+    }
+
+    .btn-cta-secondary {
+        background: transparent;
+        color: white;
+        border: 2px solid rgba(255, 255, 255, 0.3);
+        backdrop-filter: blur(10px);
+    }
+
+    .btn-cta-secondary:hover {
+        background: rgba(255, 255, 255, 0.1);
+        border-color: white;
+        transform: translateY(-3px);
+    }
+
+    /* ===== RESPONSIVE DESIGN ===== */
+    @media (max-width: 1024px) {
+        .hero-title {
+            font-size: 3rem;
+        }
+        
+        .section-title {
+            font-size: 2.5rem;
+        }
+    }
+
+    @media (max-width: 768px) {
+        .hero-section {
+            padding: 80px 0;
+            text-align: center;
+        }
+        
+        .hero-title {
+            font-size: 2.5rem;
+        }
+        
+        .hero-buttons {
+            flex-direction: column;
+            align-items: center;
+        }
+        
+        .btn-hero-primary, .btn-hero-secondary {
+            width: 100%;
+            max-width: 300px;
+            justify-content: center;
+        }
+        
+        .features-grid, .testimonials-grid {
+            grid-template-columns: 1fr;
+        }
+        
+        .cta-buttons {
+            flex-direction: column;
+            align-items: center;
+        }
+        
+        .btn-cta-primary, .btn-cta-secondary {
+            width: 100%;
+            max-width: 300px;
+            justify-content: center;
+        }
+    }
+
+    @media (max-width: 480px) {
+        .hero-title {
+            font-size: 2rem;
+        }
+        
+        .section-title {
+            font-size: 2rem;
+        }
+        
+        .feature-card, .testimonial-card {
+            padding: 2rem;
+        }
+        
+        .stat-number {
+            font-size: 2.5rem;
+        }
+    }
+</style>
+
+<!-- Hero Section -->
+<section class="hero-section animate-fade-up">
+    <div class="container">
+        <div class="hero-content">
+            <div class="hero-badge">
+                <i class="fas fa-rocket"></i>
+                <span>Innovation Since 2015</span>
+            </div>
+            
+            <h1 class="hero-title">
+                Transform Your Business with 
+                <span class="text-gradient">Cutting-Edge</span> 
+                Technology Solutions
+            </h1>
+            
+            <p class="hero-subtitle">
+                We deliver bespoke digital solutions that drive growth, enhance efficiency, 
+                and create sustainable competitive advantages. Join 500+ satisfied clients 
+                in their digital transformation journey.
+            </p>
+            
+            <div class="hero-buttons">
+                <a href="{{ url_for('services') }}" class="btn-hero-primary animate-pulse-slow">
+                    <i class="fas fa-play-circle"></i>
+                    Explore Services
+                </a>
+                <a href="{{ url_for('contact') }}" class="btn-hero-secondary">
+                    <i class="fas fa-calendar-alt"></i>
+                    Schedule Consultation
+                </a>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Features Section -->
+<section id="features" class="features-section">
+    <div class="container">
+        <div class="section-header animate-fade-down">
+            <span class="section-tag">WHY CHOOSE US</span>
+            <h2 class="section-title">
+                Delivering Excellence in Every 
+                <span class="text-gradient">Project</span>
+            </h2>
+            <p class="section-subtitle">
+                We combine technical expertise with innovative thinking to deliver 
+                solutions that exceed expectations and drive real business value.
+            </p>
+        </div>
+        
+        <div class="features-grid">
+            <!-- Feature 1 -->
+            <div class="feature-card stagger-item stagger-delay-1">
+                <div class="feature-icon animate-float">
+                    <i class="fas fa-brain"></i>
+                </div>
+                <h3>AI-Powered Solutions</h3>
+                <p>Leverage cutting-edge artificial intelligence and machine learning 
+                to automate processes, gain insights, and make data-driven decisions 
+                that propel your business forward.</p>
+                <a href="{{ url_for('services') }}" class="feature-link">
+                    Learn More
+                    <i class="fas fa-arrow-right"></i>
+                </a>
+            </div>
+            
+            <!-- Feature 2 -->
+            <div class="feature-card stagger-item stagger-delay-2">
+                <div class="feature-icon animate-float" style="animation-delay: 0.5s;">
+                    <i class="fas fa-shield-alt"></i>
+                </div>
+                <h3>Enterprise Security</h3>
+                <p>Protect your digital assets with our comprehensive security framework 
+                featuring real-time threat detection, encryption, and compliance management 
+                solutions.</p>
+                <a href="{{ url_for('services') }}" class="feature-link">
+                    Learn More
+                    <i class="fas fa-arrow-right"></i>
+                </a>
+            </div>
+            
+            <!-- Feature 3 -->
+            <div class="feature-card stagger-item stagger-delay-3">
+                <div class="feature-icon animate-float" style="animation-delay: 1s;">
+                    <i class="fas fa-cloud-upload-alt"></i>
+                </div>
+                <h3>Cloud Infrastructure</h3>
+                <p>Scalable and reliable cloud solutions tailored to your business needs. 
+                Migrate, optimize, and manage your infrastructure with 99.9% uptime guarantee.</p>
+                <a href="{{ url_for('services') }}" class="feature-link">
+                    Learn More
+                    <i class="fas fa-arrow-right"></i>
+                </a>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Stats Section -->
+<section class="stats-section">
+    <div class="container">
+        <div class="stats-grid">
+            <!-- Stat 1 -->
+            <div class="stat-item stagger-item stagger-delay-1">
+                <div class="stat-number" data-count="500">0</div>
+                <div class="stat-label">Happy Clients</div>
+            </div>
+            
+            <!-- Stat 2 -->
+            <div class="stat-item stagger-item stagger-delay-2">
+                <div class="stat-number" data-count="1200">0</div>
+                <div class="stat-label">Projects Delivered</div>
+            </div>
+            
+            <!-- Stat 3 -->
+            <div class="stat-item stagger-item stagger-delay-3">
+                <div class="stat-number" data-count="50">0</div>
+                <div class="stat-label">Team Experts</div>
+            </div>
+            
+            <!-- Stat 4 -->
+            <div class="stat-item stagger-item stagger-delay-4">
+                <div class="stat-number" data-count="99">0</div>
+                <div class="stat-label">Client Retention</div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Testimonials Section -->
+<section class="testimonials-section">
+    <div class="container">
+        <div class="section-header animate-fade-down">
+            <span class="section-tag">CLIENT TESTIMONIALS</span>
+            <h2 class="section-title">
+                What Our Clients 
+                <span class="text-gradient">Say</span>
+            </h2>
+            <p class="section-subtitle">
+                Don't just take our word for it. Hear from some of our satisfied clients 
+                who have transformed their businesses with our solutions.
+            </p>
+        </div>
+        
+        <div class="testimonials-grid">
+            <!-- Testimonial 1 -->
+            <div class="testimonial-card stagger-item stagger-delay-1">
+                <div class="testimonial-content">
+                    <p class="testimonial-text">
+                        "Nexus Solutions transformed our e-commerce platform completely. 
+                        Our sales increased by 300% within 6 months. Their team's expertise 
+                        and dedication are unmatched."
+                    </p>
+                    <div class="testimonial-author">
+                        <div class="author-avatar">SJ</div>
+                        <div class="author-info">
+                            <h4>Sarah Johnson</h4>
+                            <p>CEO, TechRetail Inc.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Testimonial 2 -->
+            <div class="testimonial-card stagger-item stagger-delay-2">
+                <div class="testimonial-content">
+                    <p class="testimonial-text">
+                        "The cloud migration project was handled flawlessly. Zero downtime, 
+                        improved performance, and significant cost savings. Highly recommended 
+                        for enterprise solutions."
+                    </p>
+                    <div class="testimonial-author">
+                        <div class="author-avatar">MR</div>
+                        <div class="author-info">
+                            <h4>Michael Rodriguez</h4>
+                            <p>CTO, Global Finance Corp</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Testimonial 3 -->
+            <div class="testimonial-card stagger-item stagger-delay-3">
+                <div class="testimonial-content">
+                    <p class="testimonial-text">
+                        "Their AI implementation helped us automate 70% of our customer service, 
+                        reducing costs while improving satisfaction. A game-changer for our business."
+                    </p>
+                    <div class="testimonial-author">
+                        <div class="author-avatar">EC</div>
+                        <div class="author-info">
+                            <h4>Emily Chen</h4>
+                            <p>Operations Director, ServicePro</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- CTA Section -->
+<section class="cta-section">
+    <div class="container">
+        <div class="cta-content animate-fade-up">
+            <h2 class="cta-title">
+                Ready to Transform Your Business?
+            </h2>
+            <p class="cta-subtitle">
+                Join hundreds of successful companies that have accelerated their growth 
+                with our innovative solutions. Let's build something amazing together.
+            </p>
+            <div class="cta-buttons">
+                <a href="{{ url_for('contact') }}" class="btn-cta-primary">
+                    <i class="fas fa-comments"></i>
+                    Start Free Consultation
+                </a>
+                <a href="{{ url_for('gallery') }}" class="btn-cta-secondary">
+                    <i class="fas fa-images"></i>
+                    View Our Gallery
+                </a>
+            </div>
+        </div>
+    </div>
+</section>
+
+<script>
+    // Counter animation for stats
+    const counters = document.querySelectorAll('.stat-number');
+    const speed = 200;
+
+    const animateCounters = () => {
+        counters.forEach(counter => {
+            const target = +counter.getAttribute('data-count');
+            const count = +counter.innerText;
+            const increment = target / speed;
+
+            if (count < target) {
+                counter.innerText = Math.ceil(count + increment);
+                setTimeout(animateCounters, 1);
+            } else {
+                counter.innerText = target;
+            }
+        });
+    };
+
+    // Intersection Observer for counter animation
+    const statsSection = document.querySelector('.stats-section');
+    const observer = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+            if (entry.isIntersecting) {
+                animateCounters();
+                observer.unobserve(entry.target);
+            }
+        });
+    }, { threshold: 0.5 });
+
+    if (statsSection) {
+        observer.observe(statsSection);
+    }
+
+    // Hover animations for cards
+    document.querySelectorAll('.feature-card, .testimonial-card').forEach(card => {
+        card.addEventListener('mouseenter', () => {
+            card.style.transform = 'translateY(-15px)';
+        });
+        
+        card.addEventListener('mouseleave', () => {
+            card.style.transform = 'translateY(0)';
+        });
+    });
+</script>
+{% endblock %}

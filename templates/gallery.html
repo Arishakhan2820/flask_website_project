@@ -1,0 +1,1111 @@
+{% extends "base.html" %}
+
+{% block title %}Gallery - Our Projects & Creative Work{% endblock %}
+
+{% block content %}
+<style>
+    /* ===== GALLERY HERO ===== */
+    .gallery-hero {
+        background: linear-gradient(135deg, rgba(13, 18, 36, 0.9) 0%, rgba(21, 30, 58, 0.9) 100%), 
+                    url('https://images.unsplash.com/photo-1552664730-d307ca884978?w=1600') center/cover;
+        color: white;
+        padding: 120px 0 80px;
+        text-align: center;
+    }
+
+    .gallery-title {
+        font-size: 3.5rem;
+        font-weight: 800;
+        margin-bottom: 1.5rem;
+        background: linear-gradient(135deg, white, #E2E8F0);
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+    }
+
+    .gallery-subtitle {
+        font-size: 1.2rem;
+        color: #CBD5E1;
+        line-height: 1.8;
+        max-width: 700px;
+        margin: 0 auto 3rem;
+    }
+
+    /* ===== FILTER BUTTONS ===== */
+    .gallery-filters {
+        display: flex;
+        justify-content: center;
+        gap: 1rem;
+        margin-bottom: 3rem;
+        flex-wrap: wrap;
+    }
+
+    .filter-btn {
+        padding: 0.8rem 2rem;
+        background: rgba(255, 255, 255, 0.1);
+        border: 2px solid rgba(255, 255, 255, 0.2);
+        border-radius: 50px;
+        color: white;
+        font-weight: 500;
+        cursor: pointer;
+        transition: all 0.3s ease;
+        backdrop-filter: blur(10px);
+    }
+
+    .filter-btn.active {
+        background: linear-gradient(135deg, var(--primary), var(--accent));
+        border-color: transparent;
+        box-shadow: 0 10px 20px rgba(45, 91, 255, 0.3);
+    }
+
+    .filter-btn:hover:not(.active) {
+        background: rgba(255, 255, 255, 0.2);
+        transform: translateY(-2px);
+    }
+
+    /* ===== GALLERY GRID ===== */
+    .gallery-section {
+        padding: 100px 0;
+        background: white;
+    }
+
+    .gallery-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(350px, 1fr));
+        gap: 2.5rem;
+        margin-top: 3rem;
+    }
+
+    .gallery-item {
+        background: white;
+        border-radius: var(--radius-lg);
+        overflow: hidden;
+        box-shadow: var(--shadow-md);
+        transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+        position: relative;
+        cursor: pointer;
+        height: 400px;
+    }
+
+    .gallery-item:hover {
+        transform: translateY(-15px) scale(1.02);
+        box-shadow: var(--shadow-lg);
+    }
+
+    .gallery-img {
+        width: 100%;
+        height: 250px;
+        object-fit: cover;
+        transition: transform 0.6s ease;
+    }
+
+    .gallery-item:hover .gallery-img {
+        transform: scale(1.1);
+    }
+
+    .gallery-overlay {
+        position: absolute;
+        top: 0;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        background: linear-gradient(135deg, rgba(45, 91, 255, 0.9), rgba(139, 92, 246, 0.9));
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        align-items: center;
+        padding: 2rem;
+        opacity: 0;
+        transition: opacity 0.4s ease;
+        text-align: center;
+        color: white;
+    }
+
+    .gallery-item:hover .gallery-overlay {
+        opacity: 1;
+    }
+
+    .gallery-overlay h3 {
+        font-size: 1.5rem;
+        margin-bottom: 1rem;
+        transform: translateY(20px);
+        transition: transform 0.4s ease;
+    }
+
+    .gallery-item:hover .gallery-overlay h3 {
+        transform: translateY(0);
+    }
+
+    .gallery-overlay p {
+        margin-bottom: 1.5rem;
+        transform: translateY(20px);
+        transition: transform 0.4s ease 0.1s;
+        opacity: 0.9;
+    }
+
+    .gallery-item:hover .gallery-overlay p {
+        transform: translateY(0);
+    }
+
+    .gallery-tags {
+        display: flex;
+        gap: 0.5rem;
+        flex-wrap: wrap;
+        justify-content: center;
+        transform: translateY(20px);
+        transition: transform 0.4s ease 0.2s;
+    }
+
+    .gallery-item:hover .gallery-tags {
+        transform: translateY(0);
+    }
+
+    .gallery-tag {
+        background: rgba(255, 255, 255, 0.2);
+        padding: 0.4rem 1rem;
+        border-radius: 20px;
+        font-size: 0.8rem;
+        font-weight: 500;
+        backdrop-filter: blur(10px);
+    }
+
+    .gallery-content {
+        padding: 1.5rem 2rem 2rem;
+    }
+
+    .gallery-content h3 {
+        font-size: 1.3rem;
+        margin-bottom: 0.5rem;
+        color: var(--dark);
+    }
+
+    .gallery-category {
+        color: var(--primary);
+        font-weight: 600;
+        font-size: 0.9rem;
+        margin-bottom: 1rem;
+        display: block;
+    }
+
+    .gallery-stats {
+        display: flex;
+        justify-content: space-between;
+        margin-top: 1rem;
+        padding-top: 1rem;
+        border-top: 1px solid var(--gray-light);
+    }
+
+    .stat {
+        text-align: center;
+    }
+
+    .stat-value {
+        font-size: 1.2rem;
+        font-weight: 700;
+        color: var(--primary);
+        display: block;
+    }
+
+    .stat-label {
+        font-size: 0.8rem;
+        color: var(--gray);
+    }
+
+    /* ===== GALLERY MODAL ===== */
+    .gallery-modal {
+        display: none;
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        background: rgba(0, 0, 0, 0.8);
+        z-index: 2000;
+        align-items: center;
+        justify-content: center;
+        padding: 20px;
+    }
+
+    .modal-content {
+        background: white;
+        border-radius: var(--radius-lg);
+        max-width: 900px;
+        width: 100%;
+        max-height: 90vh;
+        overflow-y: auto;
+        position: relative;
+        animation: modalSlideIn 0.4s ease;
+    }
+
+    @keyframes modalSlideIn {
+        from {
+            opacity: 0;
+            transform: translateY(-30px);
+        }
+        to {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    }
+
+    .close-modal {
+        position: absolute;
+        top: 20px;
+        right: 20px;
+        background: var(--danger);
+        color: white;
+        width: 40px;
+        height: 40px;
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        cursor: pointer;
+        font-size: 1.2rem;
+        z-index: 10;
+        transition: var(--transition-fast);
+    }
+
+    .close-modal:hover {
+        background: #DC2626;
+        transform: rotate(90deg);
+    }
+
+    .modal-img {
+        width: 100%;
+        height: 400px;
+        object-fit: cover;
+    }
+
+    .modal-body {
+        padding: 3rem;
+    }
+
+    .modal-body h2 {
+        font-size: 2.5rem;
+        margin-bottom: 1rem;
+        color: var(--dark);
+    }
+
+    .modal-category {
+        display: inline-block;
+        background: linear-gradient(135deg, var(--primary), var(--secondary));
+        color: white;
+        padding: 0.5rem 1.5rem;
+        border-radius: 50px;
+        font-weight: 500;
+        margin-bottom: 2rem;
+    }
+
+    .modal-details {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+        gap: 2rem;
+        margin: 2rem 0;
+    }
+
+    .detail-item h4 {
+        color: var(--gray);
+        font-size: 0.9rem;
+        margin-bottom: 0.5rem;
+        text-transform: uppercase;
+        letter-spacing: 1px;
+    }
+
+    .detail-item p {
+        color: var(--dark);
+        font-weight: 500;
+    }
+
+    /* ===== GALLERY STATS ===== */
+    .gallery-stats-section {
+        padding: 100px 0;
+        background: linear-gradient(135deg, var(--dark), var(--dark-light));
+        color: white;
+    }
+
+    .stats-container {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+        gap: 3rem;
+        text-align: center;
+    }
+
+    .stat-card {
+        padding: 2rem;
+        background: rgba(255, 255, 255, 0.05);
+        backdrop-filter: blur(10px);
+        border-radius: var(--radius-md);
+        border: 1px solid rgba(255, 255, 255, 0.1);
+        transition: var(--transition-medium);
+    }
+
+    .stat-card:hover {
+        transform: translateY(-10px);
+        background: rgba(255, 255, 255, 0.1);
+    }
+
+    .stat-card-icon {
+        font-size: 3rem;
+        margin-bottom: 1.5rem;
+        color: var(--accent);
+    }
+
+    .stat-card-value {
+        font-size: 3rem;
+        font-weight: 800;
+        margin-bottom: 0.5rem;
+        background: linear-gradient(135deg, white, #CBD5E1);
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+    }
+
+    .stat-card-label {
+        color: #94A3B8;
+        font-size: 1rem;
+        font-weight: 500;
+    }
+
+    /* ===== GALLERY CATEGORIES ===== */
+    .categories-section {
+        padding: 100px 0;
+        background: white;
+    }
+
+    .categories-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+        gap: 2rem;
+        margin-top: 3rem;
+    }
+
+    .category-card {
+        background: var(--light);
+        padding: 2rem;
+        border-radius: var(--radius-md);
+        text-align: center;
+        transition: all 0.3s ease;
+        border: 2px solid transparent;
+        position: relative;
+        overflow: hidden;
+    }
+
+    .category-card:hover {
+        transform: translateY(-10px);
+        border-color: var(--primary);
+        box-shadow: var(--shadow-md);
+    }
+
+    .category-card::before {
+        content: '';
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 5px;
+        background: linear-gradient(90deg, var(--primary), var(--accent));
+    }
+
+    .category-icon {
+        width: 70px;
+        height: 70px;
+        background: linear-gradient(135deg, var(--primary), var(--secondary));
+        border-radius: 20px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        margin: 0 auto 1.5rem;
+        font-size: 1.8rem;
+        color: white;
+        transition: var(--transition-medium);
+    }
+
+    .category-card:hover .category-icon {
+        transform: rotateY(180deg);
+    }
+
+    .category-card h3 {
+        font-size: 1.3rem;
+        margin-bottom: 0.5rem;
+        color: var(--dark);
+    }
+
+    .category-card p {
+        color: var(--gray);
+        font-size: 0.9rem;
+        margin-bottom: 1rem;
+    }
+
+    .category-count {
+        color: var(--primary);
+        font-weight: 600;
+        font-size: 0.9rem;
+    }
+
+    /* ===== RESPONSIVE DESIGN ===== */
+    @media (max-width: 1024px) {
+        .gallery-title {
+            font-size: 3rem;
+        }
+        
+        .gallery-grid {
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+        }
+    }
+
+    @media (max-width: 768px) {
+        .gallery-hero {
+            padding: 100px 0 60px;
+        }
+        
+        .gallery-title {
+            font-size: 2.5rem;
+        }
+        
+        .gallery-grid {
+            grid-template-columns: 1fr;
+        }
+        
+        .filter-btn {
+            padding: 0.6rem 1.5rem;
+            font-size: 0.9rem;
+        }
+        
+        .modal-body {
+            padding: 2rem;
+        }
+        
+        .modal-body h2 {
+            font-size: 2rem;
+        }
+    }
+
+    @media (max-width: 480px) {
+        .gallery-title {
+            font-size: 2rem;
+        }
+        
+        .gallery-filters {
+            gap: 0.5rem;
+        }
+        
+        .gallery-content {
+            padding: 1.5rem;
+        }
+        
+        .gallery-stats {
+            flex-direction: column;
+            gap: 1rem;
+        }
+        
+        .modal-body {
+            padding: 1.5rem;
+        }
+        
+        .modal-details {
+            grid-template-columns: 1fr;
+        }
+    }
+</style>
+
+<!-- Hero Section -->
+<section class="gallery-hero animate-fade-up">
+    <div class="container">
+        <h1 class="gallery-title animate-fade-down">
+            Our Creative Gallery
+        </h1>
+        <p class="gallery-subtitle animate-fade-up">
+            Explore our diverse portfolio of successful projects across industries. 
+            Each project represents our commitment to innovation, quality, and 
+            client success.
+        </p>
+        
+        <div class="gallery-filters">
+            <button class="filter-btn active" data-filter="all">All Projects</button>
+            <button class="filter-btn" data-filter="web">Web Design</button>
+            <button class="filter-btn" data-filter="mobile">Mobile Apps</button>
+            <button class="filter-btn" data-filter="branding">Branding</button>
+            <button class="filter-btn" data-filter="uiux">UI/UX Design</button>
+            <button class="filter-btn" data-filter="illustration">Illustration</button>
+        </div>
+    </div>
+</section>
+
+<!-- Gallery Grid -->
+<section class="gallery-section">
+    <div class="container">
+        <div class="gallery-grid" id="galleryGrid">
+            <!-- Project 1 -->
+            <div class="gallery-item stagger-item" data-category="web uiux" onclick="openModal(1)">
+                <img src="https://images.unsplash.com/photo-1551650975-87deedd944c3?w=400&h=250&fit=crop" 
+                     alt="E-commerce Website" class="gallery-img">
+                <div class="gallery-overlay">
+                    <h3>Modern E-commerce Platform</h3>
+                    <p>Complete online shopping solution with advanced features</p>
+                    <div class="gallery-tags">
+                        <span class="gallery-tag">React</span>
+                        <span class="gallery-tag">Node.js</span>
+                        <span class="gallery-tag">MongoDB</span>
+                    </div>
+                </div>
+                <div class="gallery-content">
+                    <span class="gallery-category">Web Design • UI/UX</span>
+                    <h3>E-commerce Store Redesign</h3>
+                    <div class="gallery-stats">
+                        <div class="stat">
+                            <span class="stat-value">4</span>
+                            <span class="stat-label">Weeks</span>
+                        </div>
+                        <div class="stat">
+                            <span class="stat-value">3</span>
+                            <span class="stat-label">Designers</span>
+                        </div>
+                        <div class="stat">
+                            <span class="stat-value">40%</span>
+                            <span class="stat-label">Sales Increase</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Project 2 -->
+            <div class="gallery-item stagger-item" data-category="mobile uiux" onclick="openModal(2)">
+                <img src="https://images.unsplash.com/photo-1512941937669-90a1b58e7e9c?w=400&h=250&fit=crop" 
+                     alt="Fitness App" class="gallery-img">
+                <div class="gallery-overlay">
+                    <h3>Fitness Tracking App</h3>
+                    <p>Health and wellness application with AI features</p>
+                    <div class="gallery-tags">
+                        <span class="gallery-tag">React Native</span>
+                        <span class="gallery-tag">Firebase</span>
+                        <span class="gallery-tag">AI/ML</span>
+                    </div>
+                </div>
+                <div class="gallery-content">
+                    <span class="gallery-category">Mobile App • UI/UX</span>
+                    <h3>Health & Fitness Companion</h3>
+                    <div class="gallery-stats">
+                        <div class="stat">
+                            <span class="stat-value">6</span>
+                            <span class="stat-label">Weeks</span>
+                        </div>
+                        <div class="stat">
+                            <span class="stat-value">4</span>
+                            <span class="stat-label">Designers</span>
+                        </div>
+                        <div class="stat">
+                            <span class="stat-value">4.8</span>
+                            <span class="stat-label">App Rating</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Project 3 -->
+            <div class="gallery-item stagger-item" data-category="branding web" onclick="openModal(3)">
+                <img src="https://images.unsplash.com/photo-1556742049-0cfed4f6a45d?w=400&h=250&fit=crop" 
+                     alt="Brand Identity" class="gallery-img">
+                <div class="gallery-overlay">
+                    <h3>Corporate Brand Identity</h3>
+                    <p>Complete brand redesign for tech startup</p>
+                    <div class="gallery-tags">
+                        <span class="gallery-tag">Logo Design</span>
+                        <span class="gallery-tag">Branding</span>
+                        <span class="gallery-tag">Style Guide</span>
+                    </div>
+                </div>
+                <div class="gallery-content">
+                    <span class="gallery-category">Branding • Web</span>
+                    <h3>Startup Brand Identity</h3>
+                    <div class="gallery-stats">
+                        <div class="stat">
+                            <span class="stat-value">3</span>
+                            <span class="stat-label">Weeks</span>
+                        </div>
+                        <div class="stat">
+                            <span class="stat-value">2</span>
+                            <span class="stat-label">Designers</span>
+                        </div>
+                        <div class="stat">
+                            <span class="stat-value">100%</span>
+                            <span class="stat-label">Client Satisfaction</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Project 4 -->
+            <div class="gallery-item stagger-item" data-category="illustration uiux" onclick="openModal(4)">
+                <img src="https://images.unsplash.com/photo-1551288049-bebda4e38f71?w=400&h=250&fit=crop" 
+                     alt="Digital Illustration" class="gallery-img">
+                <div class="gallery-overlay">
+                    <h3>Digital Illustration Series</h3>
+                    <p>Modern art collection for digital platform</p>
+                    <div class="gallery-tags">
+                        <span class="gallery-tag">Illustration</span>
+                        <span class="gallery-tag">Digital Art</span>
+                        <span class="gallery-tag">Procreate</span>
+                    </div>
+                </div>
+                <div class="gallery-content">
+                    <span class="gallery-category">Illustration • UI/UX</span>
+                    <h3>Digital Art Collection</h3>
+                    <div class="gallery-stats">
+                        <div class="stat">
+                            <span class="stat-value">8</span>
+                            <span class="stat-label">Weeks</span>
+                        </div>
+                        <div class="stat">
+                            <span class="stat-value">1</span>
+                            <span class="stat-label">Artist</span>
+                        </div>
+                        <div class="stat">
+                            <span class="stat-value">50+</span>
+                            <span class="stat-label">Artworks</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Project 5 -->
+            <div class="gallery-item stagger-item" data-category="web mobile" onclick="openModal(5)">
+                <img src="https://images.unsplash.com/photo-1558618666-fcd25c85cd64?w=400&h=250&fit=crop" 
+                     alt="Food Delivery App" class="gallery-img">
+                <div class="gallery-overlay">
+                    <h3>Food Delivery Application</h3>
+                    <p>Multi-restaurant food ordering platform</p>
+                    <div class="gallery-tags">
+                        <span class="gallery-tag">Flutter</span>
+                        <span class="gallery-tag">UI Design</span>
+                        <span class="gallery-tag">Prototyping</span>
+                    </div>
+                </div>
+                <div class="gallery-content">
+                    <span class="gallery-category">Web • Mobile</span>
+                    <h3>Food Delivery Platform</h3>
+                    <div class="gallery-stats">
+                        <div class="stat">
+                            <span class="stat-value">5</span>
+                            <span class="stat-label">Weeks</span>
+                        </div>
+                        <div class="stat">
+                            <span class="stat-value">3</span>
+                            <span class="stat-label">Designers</span>
+                        </div>
+                        <div class="stat">
+                            <span class="stat-value">10k+</span>
+                            <span class="stat-label">Users</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Project 6 -->
+            <div class="gallery-item stagger-item" data-category="branding illustration" onclick="openModal(6)">
+                <img src="https://images.unsplash.com/photo-1460925895917-afdab827c52f?w=400&h=250&fit=crop" 
+                     alt="Packaging Design" class="gallery-img">
+                <div class="gallery-overlay">
+                    <h3>Product Packaging Design</h3>
+                    <p>Eco-friendly packaging for organic products</p>
+                    <div class="gallery-tags">
+                        <span class="gallery-tag">Packaging</span>
+                        <span class="gallery-tag">Illustration</span>
+                        <span class="gallery-tag">3D Mockup</span>
+                    </div>
+                </div>
+                <div class="gallery-content">
+                    <span class="gallery-category">Branding • Illustration</span>
+                    <h3>Eco Packaging Design</h3>
+                    <div class="gallery-stats">
+                        <div class="stat">
+                            <span class="stat-value">4</span>
+                            <span class="stat-label">Weeks</span>
+                        </div>
+                        <div class="stat">
+                            <span class="stat-value">2</span>
+                            <span class="stat-label">Designers</span>
+                        </div>
+                        <div class="stat">
+                            <span class="stat-value">12</span>
+                            <span class="stat-label">Products</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Gallery Stats -->
+<section class="gallery-stats-section">
+    <div class="container">
+        <div class="stats-container">
+            <div class="stat-card stagger-item">
+                <div class="stat-card-icon">
+                    <i class="fas fa-project-diagram"></i>
+                </div>
+                <div class="stat-card-value" data-count="250">0</div>
+                <div class="stat-card-label">Projects Completed</div>
+            </div>
+            
+            <div class="stat-card stagger-item">
+                <div class="stat-card-icon">
+                    <i class="fas fa-users"></i>
+                </div>
+                <div class="stat-card-value" data-count="150">0</div>
+                <div class="stat-card-label">Happy Clients</div>
+            </div>
+            
+            <div class="stat-card stagger-item">
+                <div class="stat-card-icon">
+                    <i class="fas fa-award"></i>
+                </div>
+                <div class="stat-card-value" data-count="25">0</div>
+                <div class="stat-card-label">Awards Won</div>
+            </div>
+            
+            <div class="stat-card stagger-item">
+                <div class="stat-card-icon">
+                    <i class="fas fa-coffee"></i>
+                </div>
+                <div class="stat-card-value" data-count="1000">0</div>
+                <div class="stat-card-label">Cups of Coffee</div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Categories Section -->
+<section class="categories-section">
+    <div class="container">
+        <div class="section-header">
+            <span class="section-tag">OUR EXPERTISE</span>
+            <h2 class="section-title">
+                Design <span class="text-gradient">Categories</span>
+            </h2>
+            <p class="section-subtitle">
+                We specialize in various design disciplines to bring your ideas to life.
+            </p>
+        </div>
+        
+        <div class="categories-grid">
+            <div class="category-card stagger-item">
+                <div class="category-icon">
+                    <i class="fas fa-laptop-code"></i>
+                </div>
+                <h3>Web Design</h3>
+                <p>Modern, responsive websites that engage and convert visitors.</p>
+                <div class="category-count">45 Projects</div>
+            </div>
+            
+            <div class="category-card stagger-item">
+                <div class="category-icon">
+                    <i class="fas fa-mobile-alt"></i>
+                </div>
+                <h3>Mobile Apps</h3>
+                <p>Intuitive mobile applications for iOS and Android platforms.</p>
+                <div class="category-count">32 Projects</div>
+            </div>
+            
+            <div class="category-card stagger-item">
+                <div class="category-icon">
+                    <i class="fas fa-palette"></i>
+                </div>
+                <h3>UI/UX Design</h3>
+                <p>User-centered designs that enhance experience and usability.</p>
+                <div class="category-count">67 Projects</div>
+            </div>
+            
+            <div class="category-card stagger-item">
+                <div class="category-icon">
+                    <i class="fas fa-brush"></i>
+                </div>
+                <h3>Branding</h3>
+                <p>Complete brand identity solutions that tell your story.</p>
+                <div class="category-count">28 Projects</div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Modal -->
+<div class="gallery-modal" id="galleryModal">
+    <div class="modal-content">
+        <div class="close-modal" onclick="closeModal()">×</div>
+        <img id="modalImage" src="" alt="" class="modal-img">
+        <div class="modal-body">
+            <h2 id="modalTitle">Project Title</h2>
+            <span id="modalCategory" class="modal-category">Category</span>
+            
+            <div id="modalDescription">
+                <!-- Content will be loaded here -->
+            </div>
+            
+            <div class="modal-details">
+                <div class="detail-item">
+                    <h4>Duration</h4>
+                    <p id="modalDuration">4 Weeks</p>
+                </div>
+                <div class="detail-item">
+                    <h4>Team Size</h4>
+                    <p id="modalTeam">3 Designers</p>
+                </div>
+                <div class="detail-item">
+                    <h4>Technologies</h4>
+                    <p id="modalTech">React, Node.js, MongoDB</p>
+                </div>
+                <div class="detail-item">
+                    <h4>Client</h4>
+                    <p id="modalClient">Tech Startup Inc.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+    // Gallery filtering
+    const filterBtns = document.querySelectorAll('.filter-btn');
+    const galleryItems = document.querySelectorAll('.gallery-item');
+    
+    filterBtns.forEach(btn => {
+        btn.addEventListener('click', () => {
+            // Update active button
+            filterBtns.forEach(b => b.classList.remove('active'));
+            btn.classList.add('active');
+            
+            const filter = btn.dataset.filter;
+            
+            // Filter items
+            galleryItems.forEach(item => {
+                const categories = item.dataset.category.split(' ');
+                
+                if (filter === 'all' || categories.includes(filter)) {
+                    item.style.display = 'block';
+                    setTimeout(() => {
+                        item.style.opacity = '1';
+                        item.style.transform = 'translateY(0)';
+                    }, 100);
+                } else {
+                    item.style.opacity = '0';
+                    item.style.transform = 'translateY(20px)';
+                    setTimeout(() => {
+                        item.style.display = 'none';
+                    }, 300);
+                }
+            });
+        });
+    });
+    
+    // Modal functionality
+    const modal = document.getElementById('galleryModal');
+    const modalTitle = document.getElementById('modalTitle');
+    const modalCategory = document.getElementById('modalCategory');
+    const modalDescription = document.getElementById('modalDescription');
+    const modalDuration = document.getElementById('modalDuration');
+    const modalTeam = document.getElementById('modalTeam');
+    const modalTech = document.getElementById('modalTech');
+    const modalClient = document.getElementById('modalClient');
+    const modalImage = document.getElementById('modalImage');
+    
+    const projects = {
+        1: {
+            title: "Modern E-commerce Platform Redesign",
+            category: "Web Design • UI/UX",
+            description: `
+                <p>Complete redesign of an e-commerce platform focusing on user experience 
+                and conversion rate optimization. The project involved user research, 
+                wireframing, prototyping, and implementation.</p>
+                
+                <h4 style="margin-top: 2rem; margin-bottom: 1rem;">Key Features:</h4>
+                <ul style="color: var(--gray); line-height: 1.8;">
+                    <li>Responsive design for all devices</li>
+                    <li>Streamlined checkout process</li>
+                    <li>Advanced product filtering</li>
+                    <li>User account management</li>
+                    <li>Integration with payment gateways</li>
+                </ul>
+                
+                <h4 style="margin-top: 2rem; margin-bottom: 1rem;">Results:</h4>
+                <ul style="color: var(--gray); line-height: 1.8;">
+                    <li>40% increase in conversion rate</li>
+                    <li>35% reduction in bounce rate</li>
+                    <li>Improved mobile user experience</li>
+                    <li>Higher customer satisfaction scores</li>
+                </ul>
+            `,
+            duration: "4 Weeks",
+            team: "3 Designers, 2 Developers",
+            tech: "React, Node.js, MongoDB, Stripe",
+            client: "Fashion Retail Co.",
+            image: "https://images.unsplash.com/photo-1551650975-87deedd944c3?w=900&h=400&fit=crop"
+        },
+        2: {
+            title: "Fitness & Wellness Mobile App",
+            category: "Mobile App • UI/UX",
+            description: `
+                <p>Health and fitness application that tracks workouts, nutrition, and 
+                wellness metrics. Features AI-powered recommendations and social sharing 
+                capabilities.</p>
+                
+                <h4 style="margin-top: 2rem; margin-bottom: 1rem;">Key Features:</h4>
+                <ul style="color: var(--gray); line-height: 1.8;">
+                    <li>Personalized workout plans</li>
+                    <li>Nutrition tracking with barcode scanner</li>
+                    <li>Progress tracking and analytics</li>
+                    <li>Social features and challenges</li>
+                    <li>Integration with wearables</li>
+                </ul>
+                
+                <h4 style="margin-top: 2rem; margin-bottom: 1rem;">Results:</h4>
+                <ul style="color: var(--gray); line-height: 1.8;">
+                    <li>4.8/5 rating on app stores</li>
+                    <li>50,000+ downloads in first month</li>
+                    <li>Featured in "Top Health Apps"</li>
+                    <li>High user retention rate</li>
+                </ul>
+            `,
+            duration: "6 Weeks",
+            team: "4 Designers, 3 Developers",
+            tech: "React Native, Firebase, TensorFlow",
+            client: "HealthTech Innovations",
+            image: "https://images.unsplash.com/photo-1512941937669-90a1b58e7e9c?w=900&h=400&fit=crop"
+        },
+        3: {
+            title: "Corporate Brand Identity Redesign",
+            category: "Branding • Web",
+            description: `
+                <p>Complete brand overhaul for a tech startup including logo design, 
+                color palette, typography, and brand guidelines. Focus on creating a 
+                modern, professional identity.</p>
+                
+                <h4 style="margin-top: 2rem; margin-bottom: 1rem;">Deliverables:</h4>
+                <ul style="color: var(--gray); line-height: 1.8;">
+                    <li>Logo design in multiple formats</li>
+                    <li>Complete brand style guide</li>
+                    <li>Business card and stationery design</li>
+                    <li>Website design mockups</li>
+                    <li>Social media templates</li>
+                </ul>
+                
+                <h4 style="margin-top: 2rem; margin-bottom: 1rem;">Results:</h4>
+                <ul style="color: var(--gray); line-height: 1.8;">
+                    <li>Stronger brand recognition</li>
+                    <li>Consistent visual identity</li>
+                    <li>Improved professional image</li>
+                    <li>Positive client feedback</li>
+                </ul>
+            `,
+            duration: "3 Weeks",
+            team: "2 Brand Designers",
+            tech: "Adobe Creative Suite, Figma",
+            client: "Tech Startup Inc.",
+            image: "https://images.unsplash.com/photo-1556742049-0cfed4f6a45d?w=900&h=400&fit=crop"
+        }
+    };
+    
+    function openModal(projectId) {
+        const project = projects[projectId];
+        if (!project) return;
+        
+        modalTitle.textContent = project.title;
+        modalCategory.textContent = project.category;
+        modalDescription.innerHTML = project.description;
+        modalDuration.textContent = project.duration;
+        modalTeam.textContent = project.team;
+        modalTech.textContent = project.tech;
+        modalClient.textContent = project.client;
+        modalImage.src = project.image;
+        modalImage.alt = project.title;
+        
+        modal.style.display = 'flex';
+        document.body.style.overflow = 'hidden';
+    }
+    
+    function closeModal() {
+        modal.style.display = 'none';
+        document.body.style.overflow = 'auto';
+    }
+    
+    // Close modal when clicking outside
+    modal.addEventListener('click', (e) => {
+        if (e.target === modal) {
+            closeModal();
+        }
+    });
+    
+    // Close modal with Escape key
+    document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape' && modal.style.display === 'flex') {
+            closeModal();
+        }
+    });
+    
+    // Animate items on scroll
+    const galleryObserver = new IntersectionObserver((entries) => {
+        entries.forEach((entry, index) => {
+            if (entry.isIntersecting) {
+                setTimeout(() => {
+                    entry.target.style.opacity = '1';
+                    entry.target.style.transform = 'translateY(0)';
+                }, index * 100);
+            }
+        });
+    }, { threshold: 0.1 });
+    
+    galleryItems.forEach(item => {
+        item.style.opacity = '0';
+        item.style.transform = 'translateY(30px)';
+        item.style.transition = 'opacity 0.6s ease, transform 0.6s ease';
+        galleryObserver.observe(item);
+    });
+    
+    // Stats counter animation
+    const statCards = document.querySelectorAll('.stat-card-value');
+    const speed = 200;
+
+    const animateStats = () => {
+        statCards.forEach(card => {
+            const target = +card.getAttribute('data-count');
+            const count = +card.innerText;
+            const increment = target / speed;
+
+            if (count < target) {
+                card.innerText = Math.ceil(count + increment);
+                setTimeout(animateStats, 1);
+            } else {
+                card.innerText = target;
+            }
+        });
+    };
+
+    // Intersection Observer for stats animation
+    const statsSection = document.querySelector('.gallery-stats-section');
+    const statsObserver = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+            if (entry.isIntersecting) {
+                animateStats();
+                statsObserver.unobserve(entry.target);
+            }
+        });
+    }, { threshold: 0.5 });
+
+    if (statsSection) {
+        statsObserver.observe(statsSection);
+    }
+    
+    // Category cards hover effect
+    const categoryCards = document.querySelectorAll('.category-card');
+    
+    categoryCards.forEach(card => {
+        card.addEventListener('mouseenter', () => {
+            const icon = card.querySelector('.category-icon');
+            icon.style.transform = 'scale(1.1) rotateY(180deg)';
+        });
+        
+        card.addEventListener('mouseleave', () => {
+            const icon = card.querySelector('.category-icon');
+            icon.style.transform = 'scale(1) rotateY(0)';
+        });
+    });
+</script>
+{% endblock %}

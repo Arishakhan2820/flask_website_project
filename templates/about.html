@@ -1,0 +1,809 @@
+{% extends "base.html" %}
+
+{% block title %}About Us - Our Story, Mission & Values{% endblock %}
+
+{% block content %}
+<style>
+    /* ===== ABOUT HERO ===== */
+    .about-hero {
+        background: linear-gradient(135deg, rgba(13, 18, 36, 0.9) 0%, rgba(21, 30, 58, 0.9) 100%), 
+                    url('https://images.unsplash.com/photo-1497366216548-37526070297c?w=1600') center/cover;
+        color: white;
+        padding: 120px 0 80px;
+        position: relative;
+        overflow: hidden;
+    }
+
+    .hero-particles {
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        pointer-events: none;
+    }
+
+    .hero-content {
+        max-width: 800px;
+        text-align: center;
+        margin: 0 auto;
+        position: relative;
+        z-index: 2;
+    }
+
+    .page-title {
+        font-size: 3.5rem;
+        font-weight: 800;
+        margin-bottom: 1.5rem;
+        background: linear-gradient(135deg, white, #E2E8F0);
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+    }
+
+    .page-subtitle {
+        font-size: 1.2rem;
+        color: #CBD5E1;
+        line-height: 1.8;
+        max-width: 600px;
+        margin: 0 auto;
+    }
+
+    /* ===== STORY SECTION ===== */
+    .story-section {
+        padding: 100px 0;
+        background: white;
+    }
+
+    .timeline {
+        position: relative;
+        max-width: 1000px;
+        margin: 4rem auto 0;
+    }
+
+    .timeline::before {
+        content: '';
+        position: absolute;
+        left: 50%;
+        transform: translateX(-50%);
+        width: 4px;
+        height: 100%;
+        background: linear-gradient(to bottom, var(--primary), var(--secondary));
+        border-radius: 2px;
+    }
+
+    .timeline-item {
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        margin-bottom: 4rem;
+        position: relative;
+    }
+
+    .timeline-content {
+        width: 45%;
+        padding: 2rem;
+        background: white;
+        border-radius: var(--radius-md);
+        box-shadow: var(--shadow-md);
+        position: relative;
+    }
+
+    .timeline-content.left {
+        margin-right: auto;
+        text-align: right;
+    }
+
+    .timeline-content.right {
+        margin-left: auto;
+        text-align: left;
+    }
+
+    .timeline-year {
+        position: absolute;
+        top: 50%;
+        transform: translateY(-50%);
+        background: linear-gradient(135deg, var(--primary), var(--secondary));
+        color: white;
+        padding: 0.8rem 1.5rem;
+        border-radius: 50px;
+        font-weight: 600;
+        font-size: 0.9rem;
+        box-shadow: var(--shadow-md);
+    }
+
+    .timeline-content.left .timeline-year {
+        right: -100px;
+    }
+
+    .timeline-content.right .timeline-year {
+        left: -100px;
+    }
+
+    .timeline-content h3 {
+        font-size: 1.5rem;
+        margin-bottom: 1rem;
+        color: var(--dark);
+    }
+
+    .timeline-content p {
+        color: var(--gray);
+        line-height: 1.8;
+    }
+
+    /* ===== VALUES GRID ===== */
+    .values-section {
+        padding: 100px 0;
+        background: var(--light);
+    }
+
+    .values-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+        gap: 2.5rem;
+        margin-top: 3rem;
+    }
+
+    .value-card {
+        background: white;
+        padding: 3rem 2rem;
+        border-radius: var(--radius-md);
+        text-align: center;
+        transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+        border: 2px solid transparent;
+        position: relative;
+        overflow: hidden;
+    }
+
+    .value-card:hover {
+        transform: translateY(-10px);
+        box-shadow: var(--shadow-lg);
+        border-color: var(--primary);
+    }
+
+    .value-card::before {
+        content: '';
+        position: absolute;
+        top: 0;
+        left: 0;
+        right: 0;
+        height: 5px;
+        background: linear-gradient(90deg, var(--primary), var(--accent));
+    }
+
+    .value-icon {
+        width: 80px;
+        height: 80px;
+        background: linear-gradient(135deg, var(--primary-light), var(--primary));
+        border-radius: 20px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        margin: 0 auto 1.5rem;
+        font-size: 2rem;
+        color: white;
+        transition: var(--transition-medium);
+    }
+
+    .value-card:hover .value-icon {
+        transform: rotateY(180deg);
+    }
+
+    .value-card h3 {
+        font-size: 1.5rem;
+        margin-bottom: 1rem;
+        color: var(--dark);
+    }
+
+    .value-card p {
+        color: var(--gray);
+        line-height: 1.8;
+    }
+
+    /* ===== TEAM SECTION ===== */
+    .team-section {
+        padding: 100px 0;
+        background: white;
+    }
+
+    .team-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+        gap: 2.5rem;
+        margin-top: 3rem;
+    }
+
+    .team-card {
+        background: white;
+        border-radius: var(--radius-md);
+        overflow: hidden;
+        box-shadow: var(--shadow-sm);
+        transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+        position: relative;
+    }
+
+    .team-card:hover {
+        transform: translateY(-10px);
+        box-shadow: var(--shadow-lg);
+    }
+
+    .team-img {
+        width: 100%;
+        height: 300px;
+        object-fit: cover;
+        transition: var(--transition-medium);
+    }
+
+    .team-card:hover .team-img {
+        transform: scale(1.05);
+    }
+
+    .team-info {
+        padding: 2rem;
+        text-align: center;
+    }
+
+    .team-info h3 {
+        font-size: 1.3rem;
+        margin-bottom: 0.5rem;
+        color: var(--dark);
+    }
+
+    .team-role {
+        color: var(--primary);
+        font-weight: 600;
+        margin-bottom: 1rem;
+        font-size: 0.9rem;
+    }
+
+    .team-desc {
+        color: var(--gray);
+        font-size: 0.9rem;
+        line-height: 1.6;
+        margin-bottom: 1.5rem;
+    }
+
+    .team-social {
+        display: flex;
+        justify-content: center;
+        gap: 1rem;
+    }
+
+    .team-social a {
+        width: 40px;
+        height: 40px;
+        background: var(--gray-light);
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        color: var(--dark);
+        text-decoration: none;
+        transition: var(--transition-fast);
+    }
+
+    .team-social a:hover {
+        background: var(--primary);
+        color: white;
+        transform: translateY(-3px);
+    }
+
+    /* ===== ACHIEVEMENTS SECTION ===== */
+    .achievements-section {
+        padding: 100px 0;
+        background: linear-gradient(135deg, var(--dark), var(--dark-light));
+        color: white;
+    }
+
+    .achievements-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+        gap: 3rem;
+        margin-top: 3rem;
+    }
+
+    .achievement-card {
+        text-align: center;
+        padding: 2rem;
+        background: rgba(255, 255, 255, 0.05);
+        backdrop-filter: blur(10px);
+        border-radius: var(--radius-md);
+        border: 1px solid rgba(255, 255, 255, 0.1);
+        transition: var(--transition-medium);
+    }
+
+    .achievement-card:hover {
+        transform: translateY(-10px);
+        background: rgba(255, 255, 255, 0.1);
+    }
+
+    .achievement-icon {
+        font-size: 3rem;
+        margin-bottom: 1.5rem;
+        color: var(--accent);
+    }
+
+    .achievement-card h3 {
+        font-size: 1.5rem;
+        margin-bottom: 1rem;
+        color: white;
+    }
+
+    .achievement-card p {
+        color: #94A3B8;
+        line-height: 1.6;
+    }
+
+    /* ===== RESPONSIVE DESIGN ===== */
+    @media (max-width: 1024px) {
+        .page-title {
+            font-size: 3rem;
+        }
+        
+        .timeline::before {
+            left: 30px;
+        }
+        
+        .timeline-content {
+            width: calc(100% - 80px);
+            margin-left: 80px !important;
+            text-align: left !important;
+        }
+        
+        .timeline-content.left .timeline-year,
+        .timeline-content.right .timeline-year {
+            left: -80px;
+            right: auto;
+        }
+    }
+
+    @media (max-width: 768px) {
+        .about-hero {
+            padding: 100px 0 60px;
+        }
+        
+        .page-title {
+            font-size: 2.5rem;
+        }
+        
+        .timeline-content {
+            padding: 1.5rem;
+        }
+        
+        .values-grid, .team-grid, .achievements-grid {
+            grid-template-columns: 1fr;
+        }
+    }
+
+    @media (max-width: 480px) {
+        .page-title {
+            font-size: 2rem;
+        }
+        
+        .timeline-content {
+            width: calc(100% - 60px);
+            margin-left: 60px !important;
+        }
+        
+        .timeline-content.left .timeline-year,
+        .timeline-content.right .timeline-year {
+            left: -60px;
+        }
+        
+        .team-img {
+            height: 250px;
+        }
+    }
+</style>
+
+<!-- Hero Section -->
+<section class="about-hero animate-fade-up">
+    <div class="hero-particles" id="particles"></div>
+    <div class="container">
+        <div class="hero-content">
+            <h1 class="page-title animate-fade-down">
+                Our Story of Innovation & Excellence
+            </h1>
+            <p class="page-subtitle animate-fade-up">
+                For nearly a decade, we've been at the forefront of digital transformation, 
+                helping businesses leverage technology to achieve remarkable growth and 
+                competitive advantage.
+            </p>
+        </div>
+    </div>
+</section>
+
+<!-- Story Section -->
+<section class="story-section">
+    <div class="container">
+        <div class="section-header">
+            <span class="section-tag">OUR JOURNEY</span>
+            <h2 class="section-title">
+                Timeline of <span class="text-gradient">Innovation</span>
+            </h2>
+            <p class="section-subtitle">
+                From humble beginnings to industry leadership, our journey has been marked 
+                by continuous innovation and client success.
+            </p>
+        </div>
+        
+        <div class="timeline">
+            <!-- Timeline Item 1 -->
+            <div class="timeline-item stagger-item">
+                <div class="timeline-content left">
+                    <h3>Founding Vision</h3>
+                    <p>
+                        Founded with a vision to bridge the gap between traditional business 
+                        and emerging technologies. Started with 5 team members working from 
+                        a small office in Tech City.
+                    </p>
+                    <div class="timeline-year">2015</div>
+                </div>
+            </div>
+            
+            <!-- Timeline Item 2 -->
+            <div class="timeline-item stagger-item">
+                <div class="timeline-content right">
+                    <h3>First Major Breakthrough</h3>
+                    <p>
+                        Developed our first enterprise SaaS platform, securing contracts with 
+                        50+ clients. Expanded team to 25 experts across development, design, 
+                        and strategy.
+                    </p>
+                    <div class="timeline-year">2017</div>
+                </div>
+            </div>
+            
+            <!-- Timeline Item 3 -->
+            <div class="timeline-item stagger-item">
+                <div class="timeline-content left">
+                    <h3>Global Expansion</h3>
+                    <p>
+                        Opened offices in 3 countries. Launched AI/ML division and started 
+                        working with Fortune 500 companies. Reached milestone of 200+ 
+                        successful projects.
+                    </p>
+                    <div class="timeline-year">2019</div>
+                </div>
+            </div>
+            
+            <!-- Timeline Item 4 -->
+            <div class="timeline-item stagger-item">
+                <div class="timeline-content right">
+                    <h3>Industry Recognition</h3>
+                    <p>
+                        Received "Innovation Excellence Award" and "Best Tech Service Provider". 
+                        Expanded team to 50+ experts. Served 500+ clients across 15 countries.
+                    </p>
+                    <div class="timeline-year">2022</div>
+                </div>
+            </div>
+            
+            <!-- Timeline Item 5 -->
+            <div class="timeline-item stagger-item">
+                <div class="timeline-content left">
+                    <h3>Future Vision</h3>
+                    <p>
+                        Launching quantum computing division and expanding into sustainable 
+                        tech solutions. Aiming to reach 1000+ clients and develop breakthrough 
+                        AI technologies.
+                    </p>
+                    <div class="timeline-year">2024 & Beyond</div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Values Section -->
+<section class="values-section">
+    <div class="container">
+        <div class="section-header">
+            <span class="section-tag">OUR VALUES</span>
+            <h2 class="section-title">
+                Principles That <span class="text-gradient">Drive Us</span>
+            </h2>
+            <p class="section-subtitle">
+                Our core values define who we are and guide every decision we make, 
+                ensuring we deliver exceptional value to our clients.
+            </p>
+        </div>
+        
+        <div class="values-grid">
+            <!-- Value 1 -->
+            <div class="value-card stagger-item">
+                <div class="value-icon">
+                    <i class="fas fa-bullseye"></i>
+                </div>
+                <h3>Excellence in Execution</h3>
+                <p>
+                    We don't just meet expectations; we exceed them. Every project is 
+                    an opportunity to showcase our commitment to quality and precision.
+                </p>
+            </div>
+            
+            <!-- Value 2 -->
+            <div class="value-card stagger-item">
+                <div class="value-icon">
+                    <i class="fas fa-lightbulb"></i>
+                </div>
+                <h3>Innovation First</h3>
+                <p>
+                    We constantly push boundaries and explore new technologies to deliver 
+                    solutions that are not just current, but ahead of the curve.
+                </p>
+            </div>
+            
+            <!-- Value 3 -->
+            <div class="value-card stagger-item">
+                <div class="value-icon">
+                    <i class="fas fa-handshake"></i>
+                </div>
+                <h3>Client Partnership</h3>
+                <p>
+                    We build lasting relationships based on trust, transparency, and 
+                    mutual success. Your goals become our mission.
+                </p>
+            </div>
+            
+            <!-- Value 4 -->
+            <div class="value-card stagger-item">
+                <div class="value-icon">
+                    <i class="fas fa-users"></i>
+                </div>
+                <h3>Collaborative Culture</h3>
+                <p>
+                    Great ideas come from great teams. We foster an environment where 
+                    diverse perspectives come together to create extraordinary solutions.
+                </p>
+            </div>
+            
+            <!-- Value 5 -->
+            <div class="value-card stagger-item">
+                <div class="value-icon">
+                    <i class="fas fa-shield-alt"></i>
+                </div>
+                <h3>Integrity & Ethics</h3>
+                <p>
+                    We operate with the highest standards of integrity, ensuring ethical 
+                    practices in everything we do.
+                </p>
+            </div>
+            
+            <!-- Value 6 -->
+            <div class="value-card stagger-item">
+                <div class="value-icon">
+                    <i class="fas fa-leaf"></i>
+                </div>
+                <h3>Sustainable Growth</h3>
+                <p>
+                    We believe in growth that benefits all stakeholders—clients, employees, 
+                    community, and environment.
+                </p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Team Section -->
+<section class="team-section">
+    <div class="container">
+        <div class="section-header">
+            <span class="section-tag">MEET OUR LEADERS</span>
+            <h2 class="section-title">
+                Expert <span class="text-gradient">Leadership Team</span>
+            </h2>
+            <p class="section-subtitle">
+                Our leadership team brings together decades of experience across technology, 
+                business, and innovation.
+            </p>
+        </div>
+        
+        <div class="team-grid">
+            <!-- Team Member 1 -->
+            <div class="team-card stagger-item">
+                <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=400" alt="CEO" class="team-img">
+                <div class="team-info">
+                    <h3>Alexander Morgan</h3>
+                    <div class="team-role">CEO & Founder</div>
+                    <p class="team-desc">
+                        15+ years in tech leadership. Former CTO at TechGlobal. 
+                        Passionate about innovation and digital transformation.
+                    </p>
+                    <div class="team-social">
+                        <a href="#"><i class="fab fa-linkedin-in"></i></a>
+                        <a href="#"><i class="fab fa-twitter"></i></a>
+                        <a href="#"><i class="fab fa-github"></i></a>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Team Member 2 -->
+            <div class="team-card stagger-item">
+                <img src="https://images.unsplash.com/photo-1438761681033-6461ffad8d80?w=400" alt="CTO" class="team-img">
+                <div class="team-info">
+                    <h3>Sophia Chen</h3>
+                    <div class="team-role">Chief Technology Officer</div>
+                    <p class="team-desc">
+                        AI/ML expert with PhD in Computer Science. Leads our 
+                        innovation lab and research initiatives.
+                    </p>
+                    <div class="team-social">
+                        <a href="#"><i class="fab fa-linkedin-in"></i></a>
+                        <a href="#"><i class="fab fa-twitter"></i></a>
+                        <a href="#"><i class="fab fa-github"></i></a>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Team Member 3 -->
+            <div class="team-card stagger-item">
+                <img src="https://images.unsplash.com/photo-1500648767791-00dcc994a43e?w=400" alt="Head of Operations" class="team-img">
+                <div class="team-info">
+                    <h3>Michael Rodriguez</h3>
+                    <div class="team-role">Head of Operations</div>
+                    <p class="team-desc">
+                        Operations specialist with 12+ years experience. Expert in 
+                        scaling tech companies and process optimization.
+                    </p>
+                    <div class="team-social">
+                        <a href="#"><i class="fab fa-linkedin-in"></i></a>
+                        <a href="#"><i class="fab fa-twitter"></i></a>
+                        <a href="#"><i class="fab fa-github"></i></a>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Team Member 4 -->
+            <div class="team-card stagger-item">
+                <img src="https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?w=400" alt="Head of Innovation" class="team-img">
+                <div class="team-info">
+                    <h3>Emma Watson</h3>
+                    <div class="team-role">Head of Innovation</div>
+                    <p class="team-desc">
+                        Former Google X engineer. Leads our R&D and emerging 
+                        technologies division.
+                    </p>
+                    <div class="team-social">
+                        <a href="#"><i class="fab fa-linkedin-in"></i></a>
+                        <a href="#"><i class="fab fa-twitter"></i></a>
+                        <a href="#"><i class="fab fa-github"></i></a>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Team Member 5 -->
+            <div class="team-card stagger-item">
+                <img src="https://images.unsplash.com/photo-1507009750390-46f910552ed0?w=400" alt="Head of Design" class="team-img">
+                <div class="team-info">
+                    <h3>Sarah Martinez</h3>
+                    <div class="team-role">Head of Design</div>
+                    <p class="team-desc">
+                        Award-winning designer with experience from Apple and 
+                        Microsoft. Specializes in user-centered design.
+                    </p>
+                    <div class="team-social">
+                        <a href="#"><i class="fab fa-linkedin-in"></i></a>
+                        <a href="#"><i class="fab fa-twitter"></i></a>
+                        <a href="#"><i class="fab fa-dribbble"></i></a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Achievements Section -->
+<section class="achievements-section">
+    <div class="container">
+        <div class="section-header" style="color: white;">
+            <span class="section-tag">OUR ACHIEVEMENTS</span>
+            <h2 class="section-title">
+                Recognized <span class="text-gradient">Excellence</span>
+            </h2>
+            <p class="section-subtitle" style="color: #94A3B8;">
+                Awards and recognition that validate our commitment to quality and innovation.
+            </p>
+        </div>
+        
+        <div class="achievements-grid">
+            <!-- Achievement 1 -->
+            <div class="achievement-card stagger-item">
+                <div class="achievement-icon">
+                    <i class="fas fa-trophy"></i>
+                </div>
+                <h3>Innovation Excellence Award 2023</h3>
+                <p>
+                    Recognized for groundbreaking AI solutions in healthcare technology.
+                </p>
+            </div>
+            
+            <!-- Achievement 2 -->
+            <div class="achievement-card stagger-item">
+                <div class="achievement-icon">
+                    <i class="fas fa-award"></i>
+                </div>
+                <h3>Best Tech Service Provider</h3>
+                <p>
+                    Awarded by Tech Excellence Forum for outstanding client service.
+                </p>
+            </div>
+            
+            <!-- Achievement 3 -->
+            <div class="achievement-card stagger-item">
+                <div class="achievement-icon">
+                    <i class="fas fa-medal"></i>
+                </div>
+                <h3>Top 100 Fastest Growing Companies</h3>
+                <p>
+                    Featured in Business Today's annual growth companies list.
+                </p>
+            </div>
+            
+            <!-- Achievement 4 -->
+            <div class="achievement-card stagger-item">
+                <div class="achievement-icon">
+                    <i class="fas fa-star"></i>
+                </div>
+                <h3>Customer Satisfaction Excellence</h3>
+                <p>
+                    99% client satisfaction rate based on independent survey.
+                </p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<script>
+    // Simple particles animation
+    const particlesContainer = document.getElementById('particles');
+    
+    if (particlesContainer) {
+        for (let i = 0; i < 50; i++) {
+            const particle = document.createElement('div');
+            particle.style.position = 'absolute';
+            particle.style.width = Math.random() * 5 + 2 + 'px';
+            particle.style.height = particle.style.width;
+            particle.style.background = 'rgba(255, 255, 255, 0.3)';
+            particle.style.borderRadius = '50%';
+            particle.style.left = Math.random() * 100 + '%';
+            particle.style.top = Math.random() * 100 + '%';
+            particle.style.animation = `float ${Math.random() * 3 + 2}s ease-in-out infinite`;
+            particlesContainer.appendChild(particle);
+        }
+    }
+
+    // Timeline animation on scroll
+    const timelineItems = document.querySelectorAll('.timeline-item');
+    
+    const timelineObserver = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+            if (entry.isIntersecting) {
+                entry.target.style.opacity = '1';
+                entry.target.style.transform = 'translateY(0)';
+            }
+        });
+    }, { threshold: 0.2 });
+
+    timelineItems.forEach(item => {
+        item.style.opacity = '0';
+        item.style.transform = 'translateY(30px)';
+        item.style.transition = 'opacity 0.6s ease, transform 0.6s ease';
+        timelineObserver.observe(item);
+    });
+
+    // Team card hover effect
+    document.querySelectorAll('.team-card').forEach(card => {
+        const social = card.querySelector('.team-social');
+        
+        card.addEventListener('mouseenter', () => {
+            social.style.transform = 'translateY(0)';
+            social.style.opacity = '1';
+        });
+        
+        card.addEventListener('mouseleave', () => {
+            social.style.transform = 'translateY(10px)';
+            social.style.opacity = '0.8';
+        });
+    });
+</script>
+{% endblock %}

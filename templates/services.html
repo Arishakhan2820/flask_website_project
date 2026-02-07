@@ -1,0 +1,1022 @@
+{% extends "base.html" %}
+
+{% block title %}Our Services - Digital Solutions & Technology Services{% endblock %}
+
+{% block content %}
+<style>
+    /* ===== SERVICES HERO ===== */
+    .services-hero {
+        background: linear-gradient(135deg, rgba(13, 18, 36, 0.9) 0%, rgba(21, 30, 58, 0.9) 100%), 
+                    url('https://images.unsplash.com/photo-1451187580459-43490279c0fa?w=1600') center/cover;
+        color: white;
+        padding: 120px 0 80px;
+        text-align: center;
+    }
+
+    .services-hero-content {
+        max-width: 800px;
+        margin: 0 auto;
+    }
+
+    .services-title {
+        font-size: 3.5rem;
+        font-weight: 800;
+        margin-bottom: 1.5rem;
+        background: linear-gradient(135deg, white, #E2E8F0);
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+    }
+
+    .services-subtitle {
+        font-size: 1.2rem;
+        color: #CBD5E1;
+        line-height: 1.8;
+        margin-bottom: 3rem;
+    }
+
+    /* ===== SERVICES GRID ===== */
+    .services-section {
+        padding: 100px 0;
+        background: white;
+    }
+
+    .services-categories {
+        display: flex;
+        justify-content: center;
+        gap: 1rem;
+        margin-bottom: 4rem;
+        flex-wrap: wrap;
+    }
+
+    .category-btn {
+        padding: 0.8rem 2rem;
+        background: white;
+        border: 2px solid var(--gray-light);
+        border-radius: 50px;
+        font-weight: 500;
+        color: var(--dark);
+        cursor: pointer;
+        transition: all 0.3s ease;
+        display: flex;
+        align-items: center;
+        gap: 8px;
+    }
+
+    .category-btn.active {
+        background: linear-gradient(135deg, var(--primary), var(--secondary));
+        color: white;
+        border-color: transparent;
+        box-shadow: var(--shadow-md);
+    }
+
+    .category-btn:hover:not(.active) {
+        border-color: var(--primary);
+        color: var(--primary);
+        transform: translateY(-2px);
+    }
+
+    .services-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+        gap: 2.5rem;
+    }
+
+    .service-card {
+        background: white;
+        border-radius: var(--radius-lg);
+        overflow: hidden;
+        box-shadow: var(--shadow-md);
+        transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+        border: 1px solid var(--gray-light);
+        position: relative;
+    }
+
+    .service-card:hover {
+        transform: translateY(-15px) scale(1.02);
+        box-shadow: var(--shadow-lg);
+        border-color: var(--primary);
+    }
+
+    .service-header {
+        padding: 2.5rem 2.5rem 0;
+        position: relative;
+    }
+
+    .service-icon {
+        width: 80px;
+        height: 80px;
+        background: linear-gradient(135deg, var(--primary), var(--secondary));
+        border-radius: 20px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        margin-bottom: 1.5rem;
+        font-size: 2rem;
+        color: white;
+        transition: var(--transition-medium);
+    }
+
+    .service-card:hover .service-icon {
+        transform: rotateY(180deg) scale(1.1);
+    }
+
+    .service-badge {
+        position: absolute;
+        top: 2rem;
+        right: 2rem;
+        background: var(--accent);
+        color: white;
+        padding: 0.5rem 1rem;
+        border-radius: 50px;
+        font-size: 0.8rem;
+        font-weight: 600;
+    }
+
+    .service-content {
+        padding: 0 2.5rem 2.5rem;
+    }
+
+    .service-content h3 {
+        font-size: 1.8rem;
+        margin-bottom: 1rem;
+        color: var(--dark);
+    }
+
+    .service-description {
+        color: var(--gray);
+        line-height: 1.8;
+        margin-bottom: 1.5rem;
+    }
+
+    .service-features {
+        list-style: none;
+        margin-bottom: 2rem;
+    }
+
+    .service-features li {
+        padding: 0.5rem 0;
+        color: var(--dark);
+        display: flex;
+        align-items: center;
+        gap: 10px;
+    }
+
+    .service-features li i {
+        color: var(--success);
+    }
+
+    .service-footer {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        padding: 1.5rem 2.5rem;
+        background: var(--light);
+        border-top: 1px solid var(--gray-light);
+    }
+
+    .service-price {
+        font-size: 1.5rem;
+        font-weight: 700;
+        color: var(--primary);
+    }
+
+    .service-price span {
+        font-size: 0.9rem;
+        color: var(--gray);
+        font-weight: 400;
+    }
+
+    .btn-service {
+        padding: 0.8rem 1.5rem;
+        background: linear-gradient(135deg, var(--primary), var(--secondary));
+        color: white;
+        text-decoration: none;
+        border-radius: var(--radius-sm);
+        font-weight: 500;
+        transition: var(--transition-fast);
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+    }
+
+    .btn-service:hover {
+        transform: translateY(-2px);
+        box-shadow: var(--shadow-md);
+    }
+
+    /* ===== PROCESS SECTION ===== */
+    .process-section {
+        padding: 100px 0;
+        background: linear-gradient(135deg, var(--dark), var(--dark-light));
+        color: white;
+    }
+
+    .process-steps {
+        display: flex;
+        justify-content: space-between;
+        position: relative;
+        margin-top: 4rem;
+        flex-wrap: wrap;
+    }
+
+    .process-steps::before {
+        content: '';
+        position: absolute;
+        top: 40px;
+        left: 10%;
+        right: 10%;
+        height: 3px;
+        background: linear-gradient(90deg, var(--primary), var(--secondary));
+        z-index: 1;
+    }
+
+    .process-step {
+        flex: 1;
+        min-width: 200px;
+        text-align: center;
+        position: relative;
+        z-index: 2;
+        padding: 0 1rem;
+        margin-bottom: 2rem;
+    }
+
+    .step-number {
+        width: 80px;
+        height: 80px;
+        background: linear-gradient(135deg, var(--primary), var(--secondary));
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 1.8rem;
+        font-weight: 700;
+        margin: 0 auto 1.5rem;
+        color: white;
+        border: 5px solid var(--dark);
+    }
+
+    .process-step h3 {
+        font-size: 1.3rem;
+        margin-bottom: 1rem;
+        color: white;
+    }
+
+    .process-step p {
+        color: #94A3B8;
+        line-height: 1.6;
+    }
+
+    /* ===== COMPARISON TABLE ===== */
+    .comparison-section {
+        padding: 100px 0;
+        background: white;
+    }
+
+    .comparison-table {
+        width: 100%;
+        border-collapse: collapse;
+        margin-top: 3rem;
+        box-shadow: var(--shadow-md);
+        border-radius: var(--radius-md);
+        overflow: hidden;
+    }
+
+    .comparison-table th {
+        background: linear-gradient(135deg, var(--primary), var(--secondary));
+        color: white;
+        padding: 1.5rem;
+        text-align: left;
+        font-weight: 600;
+        font-size: 1.1rem;
+    }
+
+    .comparison-table td {
+        padding: 1.5rem;
+        border-bottom: 1px solid var(--gray-light);
+        color: var(--dark);
+    }
+
+    .comparison-table tr:nth-child(even) {
+        background: var(--light);
+    }
+
+    .comparison-table tr:hover {
+        background: rgba(45, 91, 255, 0.05);
+    }
+
+    .feature-check {
+        color: var(--success);
+        font-size: 1.2rem;
+    }
+
+    .feature-cross {
+        color: var(--danger);
+        font-size: 1.2rem;
+    }
+
+    /* ===== FAQ SECTION ===== */
+    .faq-section {
+        padding: 100px 0;
+        background: var(--light);
+    }
+
+    .faq-grid {
+        max-width: 800px;
+        margin: 3rem auto 0;
+    }
+
+    .faq-item {
+        background: white;
+        border-radius: var(--radius-md);
+        margin-bottom: 1rem;
+        overflow: hidden;
+        box-shadow: var(--shadow-sm);
+        transition: var(--transition-fast);
+    }
+
+    .faq-item.active {
+        box-shadow: var(--shadow-md);
+    }
+
+    .faq-question {
+        padding: 1.5rem 2rem;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        cursor: pointer;
+        font-weight: 600;
+        color: var(--dark);
+        font-size: 1.1rem;
+    }
+
+    .faq-icon {
+        transition: transform 0.3s ease;
+    }
+
+    .faq-item.active .faq-icon {
+        transform: rotate(45deg);
+    }
+
+    .faq-answer {
+        padding: 0 2rem;
+        max-height: 0;
+        overflow: hidden;
+        transition: all 0.3s ease;
+        color: var(--gray);
+        line-height: 1.8;
+    }
+
+    .faq-item.active .faq-answer {
+        padding: 0 2rem 2rem;
+        max-height: 500px;
+    }
+
+    /* ===== RESPONSIVE DESIGN ===== */
+    @media (max-width: 1024px) {
+        .services-title {
+            font-size: 3rem;
+        }
+        
+        .process-steps::before {
+            display: none;
+        }
+        
+        .process-step {
+            flex: 0 0 calc(50% - 2rem);
+        }
+    }
+
+    @media (max-width: 768px) {
+        .services-hero {
+            padding: 100px 0 60px;
+        }
+        
+        .services-title {
+            font-size: 2.5rem;
+        }
+        
+        .services-grid {
+            grid-template-columns: 1fr;
+        }
+        
+        .service-card {
+            max-width: 500px;
+            margin: 0 auto;
+        }
+        
+        .comparison-table {
+            font-size: 0.9rem;
+        }
+        
+        .comparison-table th,
+        .comparison-table td {
+            padding: 1rem;
+        }
+    }
+
+    @media (max-width: 480px) {
+        .services-title {
+            font-size: 2rem;
+        }
+        
+        .services-categories {
+            gap: 0.5rem;
+        }
+        
+        .category-btn {
+            padding: 0.6rem 1.5rem;
+            font-size: 0.9rem;
+        }
+        
+        .service-header,
+        .service-content,
+        .service-footer {
+            padding: 2rem;
+        }
+        
+        .process-step {
+            flex: 0 0 100%;
+        }
+        
+        .faq-question {
+            padding: 1.2rem 1.5rem;
+            font-size: 1rem;
+        }
+    }
+</style>
+
+<!-- Hero Section -->
+<section class="services-hero animate-fade-up">
+    <div class="container">
+        <div class="services-hero-content">
+            <h1 class="services-title animate-fade-down">
+                Comprehensive Digital Solutions
+            </h1>
+            <p class="services-subtitle animate-fade-up">
+                We offer end-to-end technology services designed to transform your business, 
+                enhance efficiency, and drive sustainable growth. From strategy to execution, 
+                we're your partner in digital innovation.
+            </p>
+        </div>
+    </div>
+</section>
+
+<!-- Services Categories -->
+<section class="services-section">
+    <div class="container">
+        <div class="services-categories">
+            <button class="category-btn active" data-category="all">
+                <i class="fas fa-th"></i> All Services
+            </button>
+            <button class="category-btn" data-category="development">
+                <i class="fas fa-code"></i> Development
+            </button>
+            <button class="category-btn" data-category="cloud">
+                <i class="fas fa-cloud"></i> Cloud & DevOps
+            </button>
+            <button class="category-btn" data-category="ai">
+                <i class="fas fa-brain"></i> AI & Data
+            </button>
+            <button class="category-btn" data-category="security">
+                <i class="fas fa-shield-alt"></i> Security
+            </button>
+            <button class="category-btn" data-category="consulting">
+                <i class="fas fa-chart-line"></i> Consulting
+            </button>
+        </div>
+
+        <!-- Services Grid -->
+        <div class="services-grid">
+            <!-- Service 1: Web Development -->
+            <div class="service-card stagger-item" data-category="development">
+                <div class="service-header">
+                    <div class="service-icon">
+                        <i class="fas fa-code"></i>
+                    </div>
+                    <div class="service-badge">Most Popular</div>
+                </div>
+                
+                <div class="service-content">
+                    <h3>Enterprise Web Development</h3>
+                    <p class="service-description">
+                        Build scalable, high-performance web applications using modern frameworks. 
+                        From frontend interfaces to backend APIs, we deliver robust solutions.
+                    </p>
+                    
+                    <ul class="service-features">
+                        <li><i class="fas fa-check"></i> Custom Web Applications</li>
+                        <li><i class="fas fa-check"></i> Progressive Web Apps (PWA)</li>
+                        <li><i class="fas fa-check"></i> E-commerce Solutions</li>
+                        <li><i class="fas fa-check"></i> API Development & Integration</li>
+                        <li><i class="fas fa-check"></i> Performance Optimization</li>
+                    </ul>
+                </div>
+                
+                <div class="service-footer">
+                    <div class="service-price">
+                        $5,000+ <span>/ project</span>
+                    </div>
+                    <a href="{{ url_for('contact') }}" class="btn-service">
+                        <i class="fas fa-calendar-alt"></i> Get Quote
+                    </a>
+                </div>
+            </div>
+
+            <!-- Service 2: Mobile Apps -->
+            <div class="service-card stagger-item" data-category="development">
+                <div class="service-header">
+                    <div class="service-icon">
+                        <i class="fas fa-mobile-alt"></i>
+                    </div>
+                </div>
+                
+                <div class="service-content">
+                    <h3>Mobile Application Development</h3>
+                    <p class="service-description">
+                        Native and cross-platform mobile applications for iOS and Android 
+                        with premium user experience and performance.
+                    </p>
+                    
+                    <ul class="service-features">
+                        <li><i class="fas fa-check"></i> iOS & Android Native Apps</li>
+                        <li><i class="fas fa-check"></i> React Native & Flutter</li>
+                        <li><i class="fas fa-check"></i> App Store Optimization</li>
+                        <li><i class="fas fa-check"></i> Real-time Features</li>
+                        <li><i class="fas fa-check"></i> Maintenance & Updates</li>
+                    </ul>
+                </div>
+                
+                <div class="service-footer">
+                    <div class="service-price">
+                        $8,000+ <span>/ project</span>
+                    </div>
+                    <a href="{{ url_for('contact') }}" class="btn-service">
+                        <i class="fas fa-calendar-alt"></i> Get Quote
+                    </a>
+                </div>
+            </div>
+
+            <!-- Service 3: Cloud Solutions -->
+            <div class="service-card stagger-item" data-category="cloud">
+                <div class="service-header">
+                    <div class="service-icon">
+                        <i class="fas fa-cloud-upload-alt"></i>
+                    </div>
+                </div>
+                
+                <div class="service-content">
+                    <h3>Cloud Migration & DevOps</h3>
+                    <p class="service-description">
+                        Seamless migration to cloud platforms with DevOps implementation 
+                        for continuous integration and delivery.
+                    </p>
+                    
+                    <ul class="service-features">
+                        <li><i class="fas fa-check"></i> AWS, Azure, GCP Migration</li>
+                        <li><i class="fas fa-check"></i> Containerization (Docker)</li>
+                        <li><i class="fas fa-check"></i> Kubernetes Orchestration</li>
+                        <li><i class="fas fa-check"></i> CI/CD Pipeline Setup</li>
+                        <li><i class="fas fa-check"></i> Infrastructure as Code</li>
+                    </ul>
+                </div>
+                
+                <div class="service-footer">
+                    <div class="service-price">
+                        $3,000+ <span>/ month</span>
+                    </div>
+                    <a href="{{ url_for('contact') }}" class="btn-service">
+                        <i class="fas fa-calendar-alt"></i> Get Quote
+                    </a>
+                </div>
+            </div>
+
+            <!-- Service 4: AI & ML -->
+            <div class="service-card stagger-item" data-category="ai">
+                <div class="service-header">
+                    <div class="service-icon">
+                        <i class="fas fa-brain"></i>
+                    </div>
+                    <div class="service-badge">Advanced</div>
+                </div>
+                
+                <div class="service-content">
+                    <h3>AI & Machine Learning</h3>
+                    <p class="service-description">
+                        Implement intelligent solutions using artificial intelligence 
+                        and machine learning algorithms for data-driven decision making.
+                    </p>
+                    
+                    <ul class="service-features">
+                        <li><i class="fas fa-check"></i> Predictive Analytics</li>
+                        <li><i class="fas fa-check"></i> Natural Language Processing</li>
+                        <li><i class="fas fa-check"></i> Computer Vision</li>
+                        <li><i class="fas fa-check"></i> Recommendation Systems</li>
+                        <li><i class="fas fa-check"></i> Custom ML Models</li>
+                    </ul>
+                </div>
+                
+                <div class="service-footer">
+                    <div class="service-price">
+                        $10,000+ <span>/ project</span>
+                    </div>
+                    <a href="{{ url_for('contact') }}" class="btn-service">
+                        <i class="fas fa-calendar-alt"></i> Get Quote
+                    </a>
+                </div>
+            </div>
+
+            <!-- Service 5: Cybersecurity -->
+            <div class="service-card stagger-item" data-category="security">
+                <div class="service-header">
+                    <div class="service-icon">
+                        <i class="fas fa-shield-alt"></i>
+                    </div>
+                </div>
+                
+                <div class="service-content">
+                    <h3>Cybersecurity Services</h3>
+                    <p class="service-description">
+                        Comprehensive security solutions to protect your digital assets 
+                        and ensure compliance with industry regulations.
+                    </p>
+                    
+                    <ul class="service-features">
+                        <li><i class="fas fa-check"></i> Security Audits & Assessment</li>
+                        <li><i class="fas fa-check"></i> Penetration Testing</li>
+                        <li><i class="fas fa-check"></i> Threat Detection & Response</li>
+                        <li><i class="fas fa-check"></i> Compliance Management</li>
+                        <li><i class="fas fa-check"></i> Security Training</li>
+                    </ul>
+                </div>
+                
+                <div class="service-footer">
+                    <div class="service-price">
+                        $2,500+ <span>/ month</span>
+                    </div>
+                    <a href="{{ url_for('contact') }}" class="btn-service">
+                        <i class="fas fa-calendar-alt"></i> Get Quote
+                    </a>
+                </div>
+            </div>
+
+            <!-- Service 6: IT Consulting -->
+            <div class="service-card stagger-item" data-category="consulting">
+                <div class="service-header">
+                    <div class="service-icon">
+                        <i class="fas fa-chart-line"></i>
+                    </div>
+                </div>
+                
+                <div class="service-content">
+                    <h3>Strategic IT Consulting</h3>
+                    <p class="service-description">
+                        Expert guidance to align your technology strategy with business 
+                        objectives and optimize your IT investments.
+                    </p>
+                    
+                    <ul class="service-features">
+                        <li><i class="fas fa-check"></i> Technology Roadmapping</li>
+                        <li><i class="fas fa-check"></i> Digital Transformation</li>
+                        <li><i class="fas fa-check"></i> IT Infrastructure Planning</li>
+                        <li><i class="fas fa-check"></i> Vendor Selection & Management</li>
+                        <li><i class="fas fa-check"></i> ROI Analysis</li>
+                    </ul>
+                </div>
+                
+                <div class="service-footer">
+                    <div class="service-price">
+                        $200 <span>/ hour</span>
+                    </div>
+                    <a href="{{ url_for('contact') }}" class="btn-service">
+                        <i class="fas fa-calendar-alt"></i> Get Quote
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Process Section -->
+<section class="process-section">
+    <div class="container">
+        <div class="section-header" style="color: white;">
+            <span class="section-tag">OUR PROCESS</span>
+            <h2 class="section-title">
+                How We <span class="text-gradient">Work</span>
+            </h2>
+            <p class="section-subtitle" style="color: #94A3B8;">
+                A structured approach ensures we deliver exceptional results on time and within budget.
+            </p>
+        </div>
+        
+        <div class="process-steps">
+            <!-- Step 1 -->
+            <div class="process-step stagger-item">
+                <div class="step-number">1</div>
+                <h3>Discovery & Analysis</h3>
+                <p>
+                    We start by understanding your business goals, challenges, 
+                    and requirements through detailed consultation.
+                </p>
+            </div>
+            
+            <!-- Step 2 -->
+            <div class="process-step stagger-item">
+                <div class="step-number">2</div>
+                <h3>Strategy & Planning</h3>
+                <p>
+                    Develop a comprehensive roadmap with clear milestones, 
+                    deliverables, and success metrics.
+                </p>
+            </div>
+            
+            <!-- Step 3 -->
+            <div class="process-step stagger-item">
+                <div class="step-number">3</div>
+                <h3>Design & Development</h3>
+                <p>
+                    Agile development with continuous feedback loops ensuring 
+                    alignment with your vision.
+                </p>
+            </div>
+            
+            <!-- Step 4 -->
+            <div class="process-step stagger-item">
+                <div class="step-number">4</div>
+                <h3>Testing & Quality</h3>
+                <p>
+                    Rigorous testing across all devices and scenarios to ensure 
+                    flawless performance.
+                </p>
+            </div>
+            
+            <!-- Step 5 -->
+            <div class="process-step stagger-item">
+                <div class="step-number">5</div>
+                <h3>Deployment & Support</h3>
+                <p>
+                    Smooth deployment followed by ongoing support, maintenance, 
+                    and optimization.
+                </p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Comparison Table -->
+<section class="comparison-section">
+    <div class="container">
+        <div class="section-header">
+            <span class="section-tag">PLANS COMPARISON</span>
+            <h2 class="section-title">
+                Choose Your <span class="text-gradient">Plan</span>
+            </h2>
+            <p class="section-subtitle">
+                Flexible pricing plans tailored to businesses of all sizes.
+            </p>
+        </div>
+        
+        <div class="table-responsive">
+            <table class="comparison-table">
+                <thead>
+                    <tr>
+                        <th>Features</th>
+                        <th>Starter</th>
+                        <th>Professional</th>
+                        <th>Enterprise</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>Custom Development</td>
+                        <td><i class="fas fa-check feature-check"></i></td>
+                        <td><i class="fas fa-check feature-check"></i></td>
+                        <td><i class="fas fa-check feature-check"></i></td>
+                    </tr>
+                    <tr>
+                        <td>24/7 Support</td>
+                        <td><i class="fas fa-times feature-cross"></i></td>
+                        <td><i class="fas fa-check feature-check"></i></td>
+                        <td><i class="fas fa-check feature-check"></i></td>
+                    </tr>
+                    <tr>
+                        <td>Dedicated Team</td>
+                        <td><i class="fas fa-times feature-cross"></i></td>
+                        <td><i class="fas fa-check feature-check"></i></td>
+                        <td><i class="fas fa-check feature-check"></i></td>
+                    </tr>
+                    <tr>
+                        <td>Cloud Infrastructure</td>
+                        <td>Basic</td>
+                        <td>Advanced</td>
+                        <td>Enterprise</td>
+                    </tr>
+                    <tr>
+                        <td>Security Features</td>
+                        <td>Basic</td>
+                        <td>Standard</td>
+                        <td>Advanced</td>
+                    </tr>
+                    <tr>
+                        <td>Training Sessions</td>
+                        <td>2 hours</td>
+                        <td>10 hours</td>
+                        <td>Unlimited</td>
+                    </tr>
+                    <tr>
+                        <td>Monthly Cost</td>
+                        <td><strong>$1,500</strong></td>
+                        <td><strong>$4,500</strong></td>
+                        <td><strong>Custom</strong></td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+</section>
+
+<!-- FAQ Section -->
+<section class="faq-section">
+    <div class="container">
+        <div class="section-header">
+            <span class="section-tag">FAQ</span>
+            <h2 class="section-title">
+                Frequently Asked <span class="text-gradient">Questions</span>
+            </h2>
+            <p class="section-subtitle">
+                Find answers to common questions about our services and processes.
+            </p>
+        </div>
+        
+        <div class="faq-grid">
+            <!-- FAQ 1 -->
+            <div class="faq-item">
+                <div class="faq-question">
+                    <span>What's the typical project timeline?</span>
+                    <span class="faq-icon">+</span>
+                </div>
+                <div class="faq-answer">
+                    <p>
+                        Project timelines vary based on complexity. A typical web application 
+                        takes 3-6 months, while mobile apps usually take 4-8 months. We provide 
+                        detailed timelines during the discovery phase.
+                    </p>
+                </div>
+            </div>
+            
+            <!-- FAQ 2 -->
+            <div class="faq-item">
+                <div class="faq-question">
+                    <span>Do you provide ongoing maintenance?</span>
+                    <span class="faq-icon">+</span>
+                </div>
+                <div class="faq-answer">
+                    <p>
+                        Yes, we offer comprehensive maintenance packages including updates, 
+                        security patches, performance monitoring, and technical support. 
+                        Maintenance starts at $500/month.
+                    </p>
+                </div>
+            </div>
+            
+            <!-- FAQ 3 -->
+            <div class="faq-item">
+                <div class="faq-question">
+                    <span>What technologies do you work with?</span>
+                    <span class="faq-icon">+</span>
+                </div>
+                <div class="faq-answer">
+                    <p>
+                        We're technology-agnostic and choose the best stack for each project. 
+                        Common stacks include React/Node.js, Vue.js/Django, Flutter, React Native, 
+                        AWS, Azure, Docker, and Kubernetes.
+                    </p>
+                </div>
+            </div>
+            
+            <!-- FAQ 4 -->
+            <div class="faq-item">
+                <div class="faq-question">
+                    <span>How do you ensure project quality?</span>
+                    <span class="faq-icon">+</span>
+                </div>
+                <div class="faq-answer">
+                    <p>
+                        We follow Agile methodologies with continuous testing, code reviews, 
+                        and automated testing. Each project has dedicated QA engineers and 
+                        follows our ISO 9001 certified quality processes.
+                    </p>
+                </div>
+            </div>
+            
+            <!-- FAQ 5 -->
+            <div class="faq-item">
+                <div class="faq-question">
+                    <span>What's your payment structure?</span>
+                    <span class="faq-icon">+</span>
+                </div>
+                <div class="faq-answer">
+                    <p>
+                        We offer flexible payment options: 30% upfront, 40% upon milestone 
+                        completion, and 30% upon delivery. For long-term projects, we offer 
+                        monthly billing based on hours/resources used.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<script>
+    // Service category filtering
+    const categoryBtns = document.querySelectorAll('.category-btn');
+    const serviceCards = document.querySelectorAll('.service-card');
+    
+    categoryBtns.forEach(btn => {
+        btn.addEventListener('click', () => {
+            // Update active button
+            categoryBtns.forEach(b => b.classList.remove('active'));
+            btn.classList.add('active');
+            
+            const category = btn.dataset.category;
+            
+            // Filter services
+            serviceCards.forEach(card => {
+                if (category === 'all' || card.dataset.category === category) {
+                    card.style.display = 'block';
+                    setTimeout(() => {
+                        card.style.opacity = '1';
+                        card.style.transform = 'translateY(0)';
+                    }, 100);
+                } else {
+                    card.style.opacity = '0';
+                    card.style.transform = 'translateY(20px)';
+                    setTimeout(() => {
+                        card.style.display = 'none';
+                    }, 300);
+                }
+            });
+        });
+    });
+    
+    // FAQ toggle
+    const faqItems = document.querySelectorAll('.faq-item');
+    
+    faqItems.forEach(item => {
+        const question = item.querySelector('.faq-question');
+        
+        question.addEventListener('click', () => {
+            // Close other items
+            faqItems.forEach(otherItem => {
+                if (otherItem !== item && otherItem.classList.contains('active')) {
+                    otherItem.classList.remove('active');
+                }
+            });
+            
+            // Toggle current item
+            item.classList.toggle('active');
+        });
+    });
+    
+    // Process step animation
+    const processSteps = document.querySelectorAll('.process-step');
+    
+    const processObserver = new IntersectionObserver((entries) => {
+        entries.forEach((entry, index) => {
+            if (entry.isIntersecting) {
+                setTimeout(() => {
+                    entry.target.style.opacity = '1';
+                    entry.target.style.transform = 'translateY(0)';
+                }, index * 200);
+            }
+        });
+    }, { threshold: 0.3 });
+    
+    processSteps.forEach(step => {
+        step.style.opacity = '0';
+        step.style.transform = 'translateY(30px)';
+        step.style.transition = 'opacity 0.6s ease, transform 0.6s ease';
+        processObserver.observe(step);
+    });
+    
+    // Service card hover effects
+    serviceCards.forEach(card => {
+        const icon = card.querySelector('.service-icon');
+        const features = card.querySelector('.service-features');
+        
+        card.addEventListener('mouseenter', () => {
+            if (features) {
+                features.style.transform = 'translateY(0)';
+                features.style.opacity = '1';
+            }
+        });
+        
+        card.addEventListener('mouseleave', () => {
+            if (features) {
+                features.style.transform = 'translateY(10px)';
+                features.style.opacity = '0.9';
+            }
+        });
+    });
+</script>
+{% endblock %}
